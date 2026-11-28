@@ -59,6 +59,12 @@
                            carries `windows_only`, which the Mac nightly excludes. Whole
                            tree, never routed; exit 3 (not confirmed) fails like any
                            non-zero exit.
+     10d. probe fake ratchet — no declared process/port probe module without a test
+                           faking each platform's probe output beyond
+                           .ratchets/probe-fake.json, and no probe change without a change
+                           to a test that imports it; prints `MAC_NIGHTLY: unverified` for
+                           a probe-touching diff. Exit 3 (not confirmed) fails like any
+                           non-zero exit.
      11. semantic layer  — definitions validate, generated build/ is current,
                            golden-question evals pass
      12. pytest       — unit + headless e2e (auto-boots Streamlit per its fixture),
@@ -146,6 +152,7 @@ Invoke-Stage "conventions ratchet"                { & $py scripts/conventions_ra
 Invoke-Stage "request budget ratchet"             { & $py scripts/request_budget_ratchet.py }
 Invoke-Stage "runtime write ratchet" { & $py scripts/runtime_write_ratchet.py }
 Invoke-Stage "windows-only ratchet"               { & $py scripts/windows_only_ratchet.py }
+Invoke-Stage "probe fake ratchet"                 { & $py scripts/probe_fake_ratchet.py }
 Invoke-Stage "semantic layer: validate"           { & $py -m src.semantic_layer validate }
 Invoke-Stage "semantic layer: build --check"      { & $py -m src.semantic_layer build --check }
 Invoke-Stage "semantic layer: eval"               { & $py -m src.semantic_layer eval }

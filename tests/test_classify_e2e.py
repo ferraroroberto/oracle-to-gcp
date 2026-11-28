@@ -71,3 +71,4 @@ def test_ratchet_baseline_routes_to_skip() -> None:
     assert classify([".ratchets/dead-code.json"], cfg).tier == "skip"
     assert classify([".ratchets/comment.json"], cfg).tier == "skip"
     assert classify([".ratchets/conventions.json"], cfg).tier == "skip"
+    assert classify([".ratchets/probe-fake.json"], cfg).tier == "skip"
