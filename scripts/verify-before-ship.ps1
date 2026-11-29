@@ -153,6 +153,7 @@ Invoke-Stage "request budget ratchet"             { & $py scripts/request_budget
 Invoke-Stage "runtime write ratchet" { & $py scripts/runtime_write_ratchet.py }
 Invoke-Stage "windows-only ratchet"               { & $py scripts/windows_only_ratchet.py }
 Invoke-Stage "probe fake ratchet"                 { & $py scripts/probe_fake_ratchet.py }
+Invoke-Stage "glossary ratchet" { & $py "scripts/glossary_ratchet.py" }
 Invoke-Stage "semantic layer: validate"           { & $py -m src.semantic_layer validate }
 Invoke-Stage "semantic layer: build --check"      { & $py -m src.semantic_layer build --check }
 Invoke-Stage "semantic layer: eval"               { & $py -m src.semantic_layer eval }

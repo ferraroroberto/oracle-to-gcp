@@ -65,3 +65,7 @@ Oracle to GCP is a local Streamlit + Python pipeline prototype translating Oracl
 The semantic layer is a separate, self-contained research spike (a mock team semantic layer: the `sl` toolkit in `src/semantic_layer/`, its definitions in `data/semantic_layer/`, its tests in `tests/semantic_layer/`, and the `.github/skills/semantic-*` agent skills). It must never import from the sibling `src/` modules or `tests/audits/` — it is designed to be lifted out and ported. After changing its YAML under `data/semantic_layer/domains/`, run `python -m src.semantic_layer build` and commit the regenerated `data/semantic_layer/build/` (the gate's `build --check` fails otherwise). Its content is fictitious; this repo is public.
 
 See `README.md` for operation and `docs/architecture-rationale.md` for design reasoning.
+
+## Naming
+
+Before naming anything, read the fleet glossary (`docs/fleet-glossary.md`) and this repo's `GLOSSARY.md`. The glossary ratchet (`scripts/glossary_ratchet.py`) in the gate fails a new use of a word either lists under _Avoid_.

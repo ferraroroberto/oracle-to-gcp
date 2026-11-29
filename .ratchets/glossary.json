@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": ".fleet.toml", "counts": {"avoided-word": 1}},
+    {"key": "CLAUDE.md", "counts": {"avoided-word": 1}},
+    {"key": "docs/layout.md", "counts": {"avoided-word": 1}},
+    {"key": "scripts/verify-before-ship.ps1", "counts": {"avoided-word": 1}},
+    {"key": "tests/test_docs_ratchet_gate.py", "counts": {"avoided-word": 2}},
+    {"key": "tests/test_gate_ratchet_stages.py", "counts": {"avoided-word": 1}},
+    {"key": "tests/test_gate_result.py", "counts": {"avoided-word": 1}},
+    {"key": "tests/test_streamlit_lifecycle.py", "counts": {"avoided-word": 1}}
+  ]
+}
