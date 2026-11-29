@@ -112,6 +112,24 @@ def test_partial_lsof_scan_keeps_the_pids_it_printed(monkeypatch: pytest.MonkeyP
     assert lifecycle._listening_pids(PORT) == ["501"]
 
 
+def test_ensure_fresh_streamlit_fails_when_port_stays_bound(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An old server still on the port would answer the health check, so nothing is booted."""
+    killed_ports: list[int] = []
+
+    def popen(*_: object, **__: object) -> None:
+        raise AssertionError("should not spawn Streamlit while the port is bound")
+
+    monkeypatch.setattr(lifecycle, "port_is_in_use", lambda _: True)
+    monkeypatch.setattr(lifecycle, "kill_streamlit_on_port", killed_ports.append)
+    monkeypatch.setattr(lifecycle, "_wait_until", lambda predicate, timeout: False)
+    monkeypatch.setattr(lifecycle, "subprocess", SimpleNamespace(Popen=popen))
+
+    with pytest.raises(RuntimeError, match="still in use"):
+        lifecycle.ensure_fresh_streamlit(PORT)
+
+    assert killed_ports == [PORT]
+
+
 class _FakeSocket:
     def __init__(self, result: int) -> None:
         self.result = result

@@ -116,11 +116,17 @@ def ensure_fresh_streamlit(port: int = STREAMLIT_E2E_PORT) -> str:
 
     Kills any process already on the port, boots Streamlit headless against
     the current code, and waits for ``/_stcore/health``. Raises ``RuntimeError``
-    if it doesn't come up — never returns a URL pointing at a stale process.
+    if the port stays held after the kill or the boot doesn't come up — never
+    returns a URL pointing at a stale process.
     """
     if port_is_in_use(port):
         kill_streamlit_on_port(port)
-        _wait_until(lambda: not port_is_in_use(port), timeout=5.0)
+        if not _wait_until(lambda: not port_is_in_use(port), timeout=5.0):
+            # The old server would answer the health check in the new one's place.
+            raise RuntimeError(
+                f"streamlit port :{port} is still in use after kill attempt — "
+                "refusing to return a possibly stale Streamlit URL"
+            )
 
     proc = subprocess.Popen(
         [
