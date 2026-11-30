@@ -65,6 +65,10 @@
                            to a test that imports it; prints `MAC_NIGHTLY: unverified` for
                            a probe-touching diff. Exit 3 (not confirmed) fails like any
                            non-zero exit.
+     10e. personal data ratchet — no tracked file with more local user paths, personal
+                           email addresses, owner-handle values or term-list words than
+                           .ratchets/personal-data.json; no term list to read is exit 3
+                           (not confirmed), which fails like any non-zero exit.
      11. semantic layer  — definitions validate, generated build/ is current,
                            golden-question evals pass
      12. pytest       — unit + headless e2e (auto-boots Streamlit per its fixture),
@@ -154,6 +158,7 @@ Invoke-Stage "runtime write ratchet" { & $py scripts/runtime_write_ratchet.py }
 Invoke-Stage "windows-only ratchet"               { & $py scripts/windows_only_ratchet.py }
 Invoke-Stage "probe fake ratchet"                 { & $py scripts/probe_fake_ratchet.py }
 Invoke-Stage "glossary ratchet" { & $py "scripts/glossary_ratchet.py" }
+Invoke-Stage "personal data ratchet" { & $py "scripts/personal_data_ratchet.py" }
 Invoke-Stage "semantic layer: validate"           { & $py -m src.semantic_layer validate }
 Invoke-Stage "semantic layer: build --check"      { & $py -m src.semantic_layer build --check }
 Invoke-Stage "semantic layer: eval"               { & $py -m src.semantic_layer eval }
