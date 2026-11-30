@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "README.md", "counts": {"user-path": 1, "term-app": 3}},
+    {"key": "app/views/process_map.py", "counts": {"term-app": 4}},
+    {"key": "docs/architecture.mmd", "counts": {"term-app": 1}},
+    {"key": "launch_server.bat", "counts": {"term-app": 2}}
+  ]
+}

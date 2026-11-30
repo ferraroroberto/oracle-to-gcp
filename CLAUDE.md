@@ -31,6 +31,7 @@ One pre-ship gate runs byte-compile, `ruff`, the vendored ratchets below, the se
 - windows only (`scripts/windows_only_ratchet.py`): a test module gains a Windows-only API use (a `win32*` module, `ctypes.windll`, `os.startfile`, `subprocess.CREATE_NO_WINDOW`, an unset `ProgramFiles`-style `os.environ[...]` read, a planted `.exe` under a faked install folder) without `@pytest.mark.windows_only`, the marker the Mac nightly's unit leg excludes; a false positive carries `# windows-only-exempt: <reason>`.
 - probe fake (`scripts/probe_fake_ratchet.py`): a process or port probe module named in `.fleet.toml` `[probe_fake_ratchet]` `probes` has no test faking each platform's probe output, or changes with no change to a test that imports it. A diff touching one prints `MAC_NIGHTLY: unverified`; report that as unverified, apart from the gate's pass.
 - runtime write (`scripts/runtime_write_ratchet.py`): a Python file gains a write target that resolves under a code folder (`src`, `app`, `scripts`), or the test run leaves an untracked or ignored file there; a target it cannot resolve is NOT CONFIRMED, never clean.
+- personal data (`scripts/personal_data_ratchet.py`): a tracked file gains a local user path, a personal email address, the owner's handle as a value or a word from the machine-local term list; that list is never committed or printed, and a computer without one gets NOT CONFIRMED, never a pass.
 
 ```powershell
 & .\scripts\verify-before-ship.ps1
