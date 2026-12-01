@@ -1,6 +1,6 @@
 # Porting the semantic layer to a real repository
 
-This is a working mock. In a real repository you keep the **tool** (`src/semantic_layer/sl/`, `data/semantic_layer/schema/`, the skills, CI) and replace the **content** (mock definitions, queries, sessions, catalog) with your own, bootstrapped from your own working SQL. Follow the steps in order. Each ends in something you can run.
+This is a working mock. In a real repository you keep the **tool** (`src/semantic_layer/sl/`, `data/semantic_layer/schema/`, the skills) and replace the **content** (mock definitions, queries, sessions, catalog) with your own, bootstrapped from your own working SQL. Follow the steps in order. Each ends in something you can run.
 
 ## 0. What to copy
 
@@ -9,9 +9,10 @@ This is a working mock. In a real repository you keep the **tool** (`src/semanti
 | `src/semantic_layer/`, `data/semantic_layer/`, `tests/semantic_layer/` | wipe the content of `data/semantic_layer/` in step 2 |
 | `.github/skills/semantic-*/` and `.github/skills/_shared/semantic-common.md` | Copilot, Claude Code and other `SKILL.md` agents pick them up |
 | `.github/agents/data-analyst.agent.md` | optional; adjust `tools` to what your environment allows |
-| `.github/workflows/semantic-layer.yml` | adjust the Python version and the install step to your CI |
 | the four lines added to `requirements.txt` (`duckdb`, `sqlglot`, `PyYAML`, `jsonschema`) | `duckdb` is only needed for the mock and the tests |
 | `docs/semantic-layer-design.md` | the design and phased plan: the "why" for reviewers |
+
+No CI workflow comes with the layer. In your own CI, on every change to it, run `sl validate`, `sl build --check`, `sl eval` and the `tests/semantic_layer/` suite.
 
 ## 1. Discovery (before you write anything)
 

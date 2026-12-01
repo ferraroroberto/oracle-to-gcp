@@ -461,7 +461,7 @@ Each module below reads data that Phase 1 already captures, so any of them can s
 | 7.3 Find | `sl search · show · owners · table · lineage · health` (`sl/find.py`) | P1 |
 | 7.4 Contribute | `.github/skills/semantic-contribute/` over the schemas + `sl validate` | P1 |
 | 7.5 Steward | `.github/skills/semantic-steward/` over `sl checks run` | P1 |
-| 8.1 CI | `sl validate` (`sl/validate.py`) + `sl build --check` + `sl eval`; `.github/workflows/semantic-layer.yml`; `scripts/verify-before-ship.ps1` | P1 |
+| 8.1 CI | `sl validate` (`sl/validate.py`) + `sl build --check` + `sl eval`; `scripts/verify-before-ship.ps1`; the nightly's unit leg (`[ci.nightly]` in `.fleet.toml`) over `tests/semantic_layer/` | P1 |
 | 8.2 Scheduled checks (drift, expiry, catalog refresh) | `sl checks run` (`sl/checks.py`) → `build/health.json`, `build/issues/<team>.md`; exit 3 = unknown | P1 |
 | 8.2 Full checks | `sl checks run --full` (`sl/phase2/checks_full.py`) | P2 |
 | 9 Model + docs | `sl build` (`sl/build.py`) → `build/index.jsonl`, `build/model.json`, `build/docs/` | P1 |
