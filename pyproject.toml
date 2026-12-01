@@ -2,7 +2,7 @@
 # runs in place. Pytest config stays in pytest.ini.
 
 [tool.ruff]
-# Match the documented CI floor (CLAUDE.md → "GitHub Actions CI conventions").
+# Match the Python the nightly installs (.fleet.toml `[ci.nightly]`).
 target-version = "py312"
 
 [tool.ruff.lint]

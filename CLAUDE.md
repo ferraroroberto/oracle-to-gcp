@@ -47,8 +47,8 @@ Run `verify-before-ship.ps1` before declaring any UI-touching change done — it
 
 ## CI expectations
 
-- Workflow `.github/workflows/semantic-layer.yml` runs on a PR that touches `src/semantic_layer/**`, `data/semantic_layer/**`, `tests/semantic_layer/**`, `.github/skills/semantic-*/**` or the workflow itself, and on a push to `main` that touches those three folders: validate, `build --check`, golden-question evals, toolkit tests. **Advisory, not required** — the local gate runs the same semantic layer checks and is the contract.
-- E2e surface: none in CI (the Streamlit boot smoke test runs only in the local gate). A diff outside those semantic layer folders and the semantic skills triggers no workflow run, so there is no CI run to wait on.
+- No hosted workflow. The Mac Mini nightly (`project-scaffolding`'s `nightly-mac`, this repo's `[ci.nightly]` table in `.fleet.toml`) is the one CI. It runs from a fresh `.venv` whenever `main` moved since the last green night, and every Sunday: the unit leg (everything outside `tests/e2e` except `windows_only` tests, so the semantic layer's validate, `build --check` and golden-question eval tests are in it) and the Streamlit boot smoke test on WebKit.
+- **Advisory, not a merge gate**: the local gate is the per-change contract, no PR or push starts a run, so there is no CI run to wait on. A red night files a `main's nightly gate is red` issue.
 
 ## Restart and verify before hand-off
 

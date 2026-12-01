@@ -327,7 +327,6 @@ src/semantic_layer/              Team semantic layer spike toolkit (see its READ
   sl/                            The `sl` toolkit (python -m src.semantic_layer)
 data/semantic_layer/             Layer root: definitions, schemas, catalog, harvest sessions, evals, generated build/
 .github/skills/semantic-*/       Agent skills: ask, find, harvest, contribute, steward
-.github/workflows/semantic-layer.yml  Semantic layer CI gate
 tests/
   test_oracle_to_bigquery.py     Mock pipeline tests
   test_schema_compatibility_audit.py Standalone schema audit tests

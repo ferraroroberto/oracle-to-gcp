@@ -126,7 +126,6 @@ tests/semantic_layer/ pytest suite (each test runs on a throw-away copy)
 docs/semantic-layer-porting.md                                   how to bootstrap it in a real repository
 .github/skills/semantic-{ask,find,harvest,contribute,steward}/   the agent skills (+ _shared/semantic-common.md)
 .github/agents/data-analyst.agent.md                             optional custom agent
-.github/workflows/semantic-layer.yml                             CI gate
 ```
 
 ## Honest limits of the mock
