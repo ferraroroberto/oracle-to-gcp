@@ -63,7 +63,7 @@ No tray, PWA, or long-lived background service — `launch_app.bat` starts a loc
 ## This repository
 Oracle to GCP is a local Streamlit + Python pipeline prototype translating Oracle SQL scripts to BigQuery Standard SQL through a deterministic, inspectable validation loop. It uses SQLite mock databases for the Oracle and BigQuery sides, with the local LLM hub called only as a stateless translation function when available.
 
-The semantic layer toolkit (`sl`) moved to a separate project. What stays here for now is its fictitious data under `data/semantic_layer/` and the `.github/skills/semantic-*` agent skills; this repo is public.
+This repo is public.
 
 See `README.md` for operation and `docs/architecture-rationale.md` for design reasoning.
 

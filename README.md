@@ -307,8 +307,6 @@ data/
   examples/
     demo_oracle_script.sql       Fictitious Oracle script
     mapping_registry.json        Source-to-target table mapping
-data/semantic_layer/             Layer root: definitions, schemas, catalog, harvest sessions, evals, generated build/
-.github/skills/semantic-*/       Agent skills: ask, find, harvest, contribute, steward
 tests/
   test_oracle_to_bigquery.py     Mock pipeline tests
   test_schema_compatibility_audit.py Standalone schema audit tests
