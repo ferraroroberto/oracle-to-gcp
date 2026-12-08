@@ -17,7 +17,7 @@ Canonical instructions for AI coding agents in this repository. Claude Code read
 
 ## Verification (before declaring a task done)
 
-One pre-ship gate runs byte-compile, `ruff`, the vendored ratchets below, the semantic layer gate (`validate`, `build --check`, `eval`), and `pytest` (unit + headless e2e boot smoke test + `tests/semantic_layer`). Each ratchet script is vendored from project-scaffolding and fails only beyond its `.<name>-ratchet-baseline.json`:
+One pre-ship gate runs byte-compile, `ruff`, the vendored ratchets below, and `pytest` (unit + headless e2e boot smoke test). Each ratchet script is vendored from project-scaffolding and fails only beyond its `.<name>-ratchet-baseline.json`:
 
 - docs (`scripts/docs_ratchet.py`): `README.md` passes 40 KiB or a doc gains a history marker; `--update-baseline` after removing markers.
 - structure (`scripts/structure_ratchet.py`): a file passes 1,000 lines, a function 100 lines, a directory 40 modules, a `src` module imports `app`, or a root folder falls outside the `.fleet.toml` `shape` + `extra_roots`; never `--allow-additions` without review; where code goes: `docs/layout.md`.
@@ -47,7 +47,7 @@ Run `verify-before-ship.ps1` before declaring any UI-touching change done — it
 
 ## CI expectations
 
-- No hosted workflow. The Mac Mini nightly (`project-scaffolding`'s `nightly-mac`, this repo's `[ci.nightly]` table in `.fleet.toml`) is the one CI. It runs from a fresh `.venv` whenever `main` moved since the last green night, and every Sunday: the unit leg (everything outside `tests/e2e` except `windows_only` tests, so the semantic layer's validate, `build --check` and golden-question eval tests are in it) and the Streamlit boot smoke test on WebKit.
+- No hosted workflow. The Mac Mini nightly (`project-scaffolding`'s `nightly-mac`, this repo's `[ci.nightly]` table in `.fleet.toml`) is the one CI. It runs from a fresh `.venv` whenever `main` moved since the last green night, and every Sunday: the unit leg (everything outside `tests/e2e` except `windows_only` tests) and the Streamlit boot smoke test on WebKit.
 - **Advisory, not a merge gate**: the local gate is the per-change contract, no PR or push starts a run, so there is no CI run to wait on. A red night files a `main's nightly gate is red` issue.
 
 ## Restart and verify before hand-off
@@ -63,7 +63,7 @@ No tray, PWA, or long-lived background service — `launch_app.bat` starts a loc
 ## This repository
 Oracle to GCP is a local Streamlit + Python pipeline prototype translating Oracle SQL scripts to BigQuery Standard SQL through a deterministic, inspectable validation loop. It uses SQLite mock databases for the Oracle and BigQuery sides, with the local LLM hub called only as a stateless translation function when available.
 
-The semantic layer is a separate, self-contained research spike (a mock team semantic layer: the `sl` toolkit in `src/semantic_layer/`, its definitions in `data/semantic_layer/`, its tests in `tests/semantic_layer/`, and the `.github/skills/semantic-*` agent skills). It must never import from the sibling `src/` modules or `tests/audits/` — it is designed to be lifted out and ported. After changing its YAML under `data/semantic_layer/domains/`, run `python -m src.semantic_layer build` and commit the regenerated `data/semantic_layer/build/` (the gate's `build --check` fails otherwise). Its content is fictitious; this repo is public.
+The semantic layer toolkit (`sl`) moved to a separate project. What stays here for now is its fictitious data under `data/semantic_layer/` and the `.github/skills/semantic-*` agent skills; this repo is public.
 
 See `README.md` for operation and `docs/architecture-rationale.md` for design reasoning.
 

@@ -69,10 +69,8 @@
                            email addresses, owner-handle values or term-list words than
                            .ratchets/personal-data.json; no term list to read is exit 3
                            (not confirmed), which fails like any non-zero exit.
-     11. semantic layer  — definitions validate, generated build/ is current,
-                           golden-question evals pass
-     12. pytest       — unit + headless e2e (auto-boots Streamlit per its fixture),
-                           including tests/semantic_layer; bracketed by the runtime write
+     11. pytest       — unit + headless e2e (auto-boots Streamlit per its fixture),
+                           bracketed by the runtime write
                            probe (--snapshot before, --probe after): any untracked or
                            ignored file the run left under a code folder fails
 
@@ -159,9 +157,6 @@ Invoke-Stage "windows-only ratchet"               { & $py scripts/windows_only_r
 Invoke-Stage "probe fake ratchet"                 { & $py scripts/probe_fake_ratchet.py }
 Invoke-Stage "glossary ratchet" { & $py "scripts/glossary_ratchet.py" }
 Invoke-Stage "personal data ratchet" { & $py "scripts/personal_data_ratchet.py" }
-Invoke-Stage "semantic layer: validate"           { & $py -m src.semantic_layer validate }
-Invoke-Stage "semantic layer: build --check"      { & $py -m src.semantic_layer build --check }
-Invoke-Stage "semantic layer: eval"               { & $py -m src.semantic_layer eval }
 # Runtime write probe, first half: what already sits untracked or ignored under
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
