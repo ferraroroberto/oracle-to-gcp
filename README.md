@@ -259,22 +259,6 @@ It reuses the query cost audit's `estimator.mode` (`mock` / `bigquery`) and adds
 
 Set `llm.enabled` to `false` to leave every query at its baseline (zero iterations attempted). The report is written to `data/output/query_cost_audit/optimization_report.md` unless overridden in `output.report_md`.
 
-## Team Semantic Layer (research spike)
-
-The semantic layer (`src/semantic_layer/`, `data/semantic_layer/`, `tests/semantic_layer/`) is a self-contained, mock-data reference implementation of a **git-hosted, team-owned semantic layer** plus agent skills. Business definitions (what a "customer" is, which table and filter, who owns it, which checks guard it) are YAML files owned per team. A deterministic toolkit (`python -m src.semantic_layer …`, "`sl`") validates them, learns new ones from working SQL by interviewing its author, answers questions with cited, validated SQL that reconciles against published figures, and runs the health checks. Five skills in `.github/skills/semantic-*` (GitHub Copilot / any `SKILL.md` agent) drive it.
-
-It runs on two DuckDB mock warehouses (legacy Oracle-shaped, cloud BigQuery-shaped) with a fictitious retail domain, and it imports nothing from `src/`, so it can be lifted out whole.
-
-```powershell
-& .\.venv\Scripts\python.exe -m src.semantic_layer mock seed
-& .\.venv\Scripts\python.exe -m src.semantic_layer ask resolve "how many customers per store"
-& .\.venv\Scripts\python.exe -m src.semantic_layer validate
-```
-
-- Operating manual, walkthrough and command reference: [`src/semantic_layer/README.md`](src/semantic_layer/README.md)
-- Bootstrapping it in a real repository: [`docs/semantic-layer-porting.md`](docs/semantic-layer-porting.md)
-- Design record and phased plan: [`docs/semantic-layer-design.md`](docs/semantic-layer-design.md) (also as a self-contained page, [`docs/semantic-layer-design.html`](docs/semantic-layer-design.html))
-
 ## Shared Fleet-Wide GCP IO Helpers
 
 `src/gcs_io.py` and `src/bigquery_io.py` are this repo's canonical, real (non-mock) Google Cloud Storage and BigQuery IO helpers — the shared implementation other fleet repos with duplicate ad hoc GCS/BigQuery code should consume instead of hand-rolling their own. Both lazily import `google-cloud-storage` / `google-cloud-bigquery` inside each function (same convention as the schema audit's Oracle/BigQuery adapters above), so the mock pipeline never requires them to be installed, and both authenticate via Application Default Credentials or `GOOGLE_APPLICATION_CREDENTIALS`.
@@ -323,8 +307,6 @@ data/
   examples/
     demo_oracle_script.sql       Fictitious Oracle script
     mapping_registry.json        Source-to-target table mapping
-src/semantic_layer/              Team semantic layer spike toolkit (see its README)
-  sl/                            The `sl` toolkit (python -m src.semantic_layer)
 data/semantic_layer/             Layer root: definitions, schemas, catalog, harvest sessions, evals, generated build/
 .github/skills/semantic-*/       Agent skills: ask, find, harvest, contribute, steward
 tests/
