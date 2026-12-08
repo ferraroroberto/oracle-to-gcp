@@ -25,14 +25,6 @@ data/input/*
 !data/input/.gitkeep
 data/table_registry.db
 
-# Semantic layer leftovers: runtime mock warehouses and per-run outputs.
-data/semantic_layer/.mock/
-data/semantic_layer/build/health.json
-data/semantic_layer/build/issues/
-data/semantic_layer/build/navigator.html
-data/semantic_layer/build/export/
-data/semantic_layer/harvest/bulk/
-
 # IDE
 .vscode/
 .idea/
