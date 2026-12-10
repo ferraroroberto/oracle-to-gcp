@@ -4,6 +4,8 @@ Local prototype for translating Oracle SQL scripts into BigQuery Standard SQL th
 
 The current project is a working mock: it uses SQLite files as stand-ins for Oracle and BigQuery, ships a fictitious Oracle script, seeds both mock engines with sample data, runs translation and validation end to end, and emits a final BigQuery script plus a JSON run report. The local LLM hub is consulted as a stateless translation function when available; a deterministic fallback keeps the demo runnable offline.
 
+The semantic layer spike moved to a private project.
+
 ## What It Demonstrates
 
 - PL/SQL variable materialization for a simple `SELECT ... INTO` case.
