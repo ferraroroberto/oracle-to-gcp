@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "semgrep:sql-built-from-values:src/mock_environment.py:05c99aa872d0", "file": "src/mock_environment.py"},
+    {"key": "semgrep:sql-built-from-values:src/validation.py:3eafcd1fda67", "file": "src/validation.py"},
+    {"key": "semgrep:sql-built-from-values:src/validation.py:757564a2fec9", "file": "src/validation.py"},
+    {"key": "semgrep:sql-built-from-values:src/validation.py:f74cdac7b14e", "file": "src/validation.py"},
+    {"key": "semgrep:streamlit-unsafe-html:app/app.py:0235c1b532d6", "file": "app/app.py"}
+  ]
+}
