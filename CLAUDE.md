@@ -44,7 +44,7 @@ Individual stages, if iterating on one:
 - Unit tests only: `& .\.venv\Scripts\python.exe -m pytest --ignore=tests/e2e`
 - Full suite incl. e2e (needs `playwright install chromium` once): `& .\.venv\Scripts\python.exe -m pytest`
 
-Run `verify-before-ship.ps1` before declaring any UI-touching change done — it auto-boots Streamlit for the e2e smoke test, so it never skips the boot check the way a bare `pytest --ignore=tests/e2e` would.
+Run `verify-before-ship.ps1` before declaring any UI-touching change done — it routes the e2e suite by the diff (`scripts/classify_e2e.py`), so any change under `app/` auto-boots Streamlit for the smoke test, which a bare `pytest --ignore=tests/e2e` never does.
 
 ## CI expectations
 
