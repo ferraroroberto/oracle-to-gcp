@@ -20,20 +20,7 @@ The semantic layer spike moved to a private project.
 
 ## Run
 
-Create the local environment, install dependencies, then launch Streamlit:
-
-```powershell
-cd E:\automation\oracle-to-gcp
-python -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-& .\.venv\Scripts\python.exe -m streamlit run app\app.py
-```
-
-Or use:
-
-```powershell
-.\launch_app.bat
-```
+Install and first run, step by step with a check for each: [`docs/start-here.md`](docs/start-here.md). How the app works (processes, ports, state, restart matrix): [`docs/quick-reference.md`](docs/quick-reference.md). Once installed, `.\launch_app.bat` starts it.
 
 Open the **Execution** page. The page has five tabs:
 
@@ -347,7 +334,7 @@ Run the full scaffold gate:
 
 The gate includes a docs ratchet: `README.md` stays under 40 KiB and `README.md` / `docs/**/*.md` carry no more history markers (issue references, dated or changelog headings) than `.docs-ratchet-baseline.json` records. Docs state what is true now and why; history belongs to git, PRs and issues.
 
-Beside the docs ratchet the gate runs more vendored, baselined ratchets (structure, instruction, doc-refs, dead-code, static, comment, conventions, request budget, runtime write, windows only, probe fake, personal data). Each fails only on a finding beyond its committed baseline, and an exit 3 (check could not run) fails as NOT CONFIRMED, never a pass. `CLAUDE.md` is the one list of what each one checks.
+Beside the docs ratchet the gate runs more vendored, baselined ratchets (structure, instruction, doc-refs, dead-code, static, comment, conventions, request budget, runtime write, windows only, probe fake, personal data, start here). Each fails only on a finding beyond its committed baseline, and an exit 3 (check could not run) fails as NOT CONFIRMED, never a pass. `CLAUDE.md` is the one list of what each one checks.
 
 The last stdout line of a gate run is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, including a failed stage, a missing `.venv` and an early terminating error; exit codes stay 0 and 1. Don't pipe the gate when its exit code matters (`... | tail` reports `tail`'s status, so a red run reads green); a caller that cannot avoid a pipe asserts on that line, and a run without it is not a pass.
 
