@@ -19,8 +19,8 @@ py -3 --version
 ## 2. Clone and set up
 
 ```powershell
-git clone https://github.com/ferraroroberto/oracle-to-gcp.git
-cd oracle-to-gcp
+git clone <repository-url>
+cd <the folder git created>
 py -3 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
