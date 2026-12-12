@@ -73,8 +73,12 @@
                            template and hold no template text, and the README links the first;
                            baseline .ratchets/start-here.json. Exit 3 (not confirmed) fails like
                            any non-zero exit.
-     11. pytest       — unit + headless e2e (auto-boots Streamlit per its fixture),
-                           bracketed by the runtime write
+     11. pytest       — unit tests on every change, then the headless e2e suite
+                           (auto-boots Streamlit per its fixture) routed by
+                           scripts/classify_e2e.py from the .fleet.toml [e2e] table:
+                           a docs-only or non-UI diff skips the browser suite, a
+                           diff the table cannot place, no verdict, or CI=true runs
+                           the full suite. Bracketed by the runtime write
                            probe (--snapshot before, --probe after): any untracked or
                            ignored file the run left under a code folder fails
 
@@ -166,7 +170,47 @@ Invoke-Stage "start here ratchet" { & $py "scripts/start_here_ratchet.py" }
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
 Invoke-Stage "runtime write probe (snapshot)" { & $py scripts/runtime_write_ratchet.py --snapshot $runtimeSnapshot }
-Invoke-Stage "pytest (unit + e2e)"                { & $py -m pytest }
+Invoke-Stage "pytest (unit, non-e2e)"             { & $py -m pytest --ignore=tests/e2e }
+
+# e2e routing: run the browser slice the branch's diff vs main needs, not always
+# the whole tests/e2e suite. Fail-safe: no classifier verdict, or CI, runs full.
+$tier = "full"; $e2eTarget = "tests/e2e"; $e2eBrowsers = ""; $routeReason = ""
+if ($env:CI -eq "true") {
+    $routeReason = "CI always runs the full e2e suite"
+} else {
+    $classifyOut = & $py "scripts/classify_e2e.py"
+    $kv = @{}
+    foreach ($line in $classifyOut) {
+        if ($line -match '^(E2E_[A-Z_]+)=(.*)$') { $kv[$matches[1]] = $matches[2] }
+    }
+    if ($kv.ContainsKey("E2E_TIER") -and $kv["E2E_TIER"]) {
+        $tier = $kv["E2E_TIER"]
+        $e2eTarget = $kv["E2E_PYTEST_TARGET"]
+        $e2eBrowsers = $kv["E2E_BROWSERS"]
+        $routeReason = $kv["E2E_REASON"]
+    } else {
+        $routeReason = "classifier gave no verdict -- defaulting to full (fail-safe)"
+    }
+}
+
+if ($tier -eq "skip") {
+    Write-Host ""
+    Write-Host ">> e2e routing: SKIP browser suite (no e2e surface touched)" -ForegroundColor Cyan
+    Write-Host "   reason: $routeReason" -ForegroundColor DarkGray
+    Write-Host "[PASS] pytest (e2e) - skipped, diff touches no e2e surface" -ForegroundColor Green
+} else {
+    Write-Host ""
+    Write-Host ">> e2e routing: $tier" -ForegroundColor Cyan
+    Write-Host "   reason: $routeReason" -ForegroundColor DarkGray
+    # A `surface` tier names several targets, space-separated: split them into
+    # separate pytest args (one arg "a.py b.py" is a missing path).
+    $e2eArgs = @($e2eTarget -split '\s+' | Where-Object { $_ })
+    foreach ($b in ($e2eBrowsers -split ',' | Where-Object { $_ })) {
+        $e2eArgs += @("--browser", $b)
+    }
+    $label = if ($e2eBrowsers) { $e2eBrowsers } else { "suite-default" }
+    Invoke-Stage "pytest e2e (${tier}: $e2eTarget, $label)" { & $py -m pytest @e2eArgs }
+}
 Invoke-Stage "runtime write probe" { & $py scripts/runtime_write_ratchet.py --probe $runtimeSnapshot }
 
 Write-Host ""

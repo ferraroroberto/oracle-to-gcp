@@ -257,9 +257,8 @@ probes   = ["tests/_streamlit_lifecycle.py"]
 
 # [e2e] -- diff-proportionate e2e routing (project-scaffolding docs/e2e-routing.md).
 # scripts/classify_e2e.py loads this table and maps the changed-file set to a
-# coverage tier; the pre-ship gate does not yet consume the result (no
-# scripts/classify_e2e.py call in scripts/verify-before-ship.ps1), so today
-# this table only drives this skill's own routed slice, not the gate's time.
+# coverage tier; scripts/verify-before-ship.ps1 runs it and runs only the
+# browser slice the tier names (unit tests always run).
 # Conservative starter: only plainly inert paths (docs, the standalone
 # tests/audits/ + other non-e2e tests) are "none". app/ imports from src/ and
 # config/ (incl. the demo data in data/examples/ the UI loads), so those stay
