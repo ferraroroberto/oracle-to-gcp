@@ -13,6 +13,10 @@ from src.config import LLM_BASE_URL, LLM_MAX_TOKENS, LLM_MODEL, LLM_TIMEOUT_SECO
 from src.pipeline_config import LLMConfig
 from src.secrets import get_env_secret
 
+# The hub logs this on every request row, so each feature that calls it stays traceable.
+# term-app-exempt: the hub-client-id convention requires this public repo's own name here
+CLIENT_ID_PREFIX = "oracle-to-gcp"
+
 
 @dataclass(slots=True)
 class LLMResponse:
@@ -86,13 +90,18 @@ class LocalHubClient:
             mapping_json=mapping_json,
             oracle_sql=oracle_sql,
         )
-        return self._call(self.system_message, prompt, strip_sql_fence=True)
+        return self._call(self.system_message, prompt, feature="sql-translation", strip_sql_fence=True)
 
-    def complete(self, system_message: str, user_message: str) -> LLMResponse:
-        """Call the local hub once with an arbitrary system/user message pair."""
-        return self._call(system_message, user_message, strip_sql_fence=False)
+    def complete(self, system_message: str, user_message: str, *, feature: str) -> LLMResponse:
+        """Call the local hub once with an arbitrary system/user message pair.
 
-    def _call(self, system_message: str, user_message: str, *, strip_sql_fence: bool) -> LLMResponse:
+        ``feature`` names the caller in the ``X-Client-Id`` header the hub logs.
+        """
+        return self._call(system_message, user_message, feature=feature, strip_sql_fence=False)
+
+    def _call(
+        self, system_message: str, user_message: str, *, feature: str, strip_sql_fence: bool
+    ) -> LLMResponse:
         if self.request_format == "anthropic_messages":
             endpoint = f"{self.base_url}/v1/messages"
             payload = {
@@ -120,7 +129,11 @@ class LocalHubClient:
         request = urllib.request.Request(
             endpoint,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json", "Authorization": self._authorization_header()},
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": self._authorization_header(),
+                "X-Client-Id": f"{CLIENT_ID_PREFIX}/{feature}",
+            },
             method="POST",
         )
         started = time.perf_counter()

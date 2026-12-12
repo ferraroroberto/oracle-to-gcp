@@ -391,6 +391,7 @@ def optimize_query(
                 current_sql=current_sql,
                 current_cost_usd=current_cost,
             ),
+            feature="query-optimization",
         )
         candidate_sql = _strip_sql_fence(response.text).strip() if not response.error else ""
         if response.error or not candidate_sql:

@@ -231,7 +231,7 @@ def generate_suggestions(
         total_cost_usd=total_cost_usd,
         report_table=_render_table(estimates),
     )
-    response = client.complete(system_message, prompt)
+    response = client.complete(system_message, prompt, feature="query-cost-audit")
     if response.error:
         log.warning("LLM optimization pass failed: %s", response.error)
         return f"_LLM optimization pass failed: {response.error}_"

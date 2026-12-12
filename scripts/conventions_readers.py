@@ -223,6 +223,56 @@ def browser_loop_hits(tree: ast.Module, rules: frozenset[str]) -> list[tuple[ast
     return walker.hits
 
 
+SLEEP_POLL_RULE = "sleep-poll"
+_SLEEPS = frozenset({"time.sleep", "asyncio.sleep", "anyio.sleep"})
+
+
+def _each_pass(loop: ast.For | ast.AsyncFor | ast.While) -> list[ast.AST]:
+    """The nodes a loop runs on every pass: its body and a `while`'s test, not into a function defined there."""
+    found: list[ast.AST] = []
+    todo: list[ast.AST] = [*loop.body, *([loop.test] if isinstance(loop, ast.While) else [])]
+    while todo:
+        node = todo.pop()
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            found.append(node)
+            todo.extend(ast.iter_child_nodes(node))
+    return found
+
+
+def sleep_poll_hits(tree: ast.Module, rules: frozenset[str]) -> list[tuple[ast.AST, str, str]]:
+    """`(node, rule, message)` for every sleep in a wait loop, when the rule is on.
+
+    A loop waits when it can end on what it finds: a `while` with a real test, or a `break` or
+    `return` inside. A loop that only paces itself (a fake producer, a ticker) is not one.
+    """
+    if SLEEP_POLL_RULE not in rules:
+        return []
+    aliases: dict[str, str] = {}  # local name -> `module` or `module.sleep`
+    loops: list[ast.For | ast.AsyncFor | ast.While] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            aliases.update({a.asname or a.name: a.name for a in node.names})
+        elif isinstance(node, ast.ImportFrom):
+            aliases.update({a.asname or a.name: f"{node.module}.{a.name}" for a in node.names})
+        elif isinstance(node, (ast.For, ast.AsyncFor, ast.While)):
+            loops.append(node)
+    found: dict[int, tuple[ast.Call, str]] = {}  # by id: a sleep in nested loops is one hit
+    for loop in loops:
+        body = _each_pass(loop)
+        tested = isinstance(loop, ast.While) and not isinstance(loop.test, ast.Constant)
+        if not tested and not any(isinstance(n, (ast.Break, ast.Return)) for n in body):
+            continue
+        for node in body:
+            if isinstance(node, ast.Call):
+                head, dot, rest = _dotted(node.func).partition(".")
+                name = aliases.get(head, "") + dot + rest
+                if name in _SLEEPS:
+                    found[id(node)] = (node, name)
+    return [(node, SLEEP_POLL_RULE, f"`{name}(...)` in a wait loop polls for the work; join its own handle "
+                                    "(tests/background/_join_background.py)")
+            for node, name in sorted(found.values(), key=lambda item: item[0].lineno)]
+
+
 HOST_IDENTITY_RULE = "host-identity"
 #: Calls that answer with the account running the process; no environment override reaches the last two.
 _ACCOUNT_CALLS = frozenset({"getpass.getuser", "os.getlogin"})
@@ -459,7 +509,8 @@ def path_sep_hits(tree: ast.Module, rules: frozenset[str]) -> list[tuple[ast.AST
 
 def tree_hits(tree: ast.Module, rules: frozenset[str]) -> list[tuple[ast.AST, str, str]]:
     """The hits of every rule here that reads a whole module's syntax tree."""
-    return [*browser_loop_hits(tree, rules), *host_identity_hits(tree, rules), *path_sep_hits(tree, rules)]
+    return [*browser_loop_hits(tree, rules), *sleep_poll_hits(tree, rules), *host_identity_hits(tree, rules),
+            *path_sep_hits(tree, rules)]
 
 
 #: The vendored lock-out module's name, wherever the app copied it.
