@@ -69,6 +69,10 @@
                            email addresses, owner-handle values or term-list words than
                            .ratchets/personal-data.json; no term list to read is exit 3
                            (not confirmed), which fails like any non-zero exit.
+     10f. start here ratchet — docs/start-here.md and docs/quick-reference.md exist, follow the
+                           template and hold no template text, and the README links the first;
+                           baseline .ratchets/start-here.json. Exit 3 (not confirmed) fails like
+                           any non-zero exit.
      11. pytest       — unit + headless e2e (auto-boots Streamlit per its fixture),
                            bracketed by the runtime write
                            probe (--snapshot before, --probe after): any untracked or
@@ -157,6 +161,7 @@ Invoke-Stage "windows-only ratchet"               { & $py scripts/windows_only_r
 Invoke-Stage "probe fake ratchet"                 { & $py scripts/probe_fake_ratchet.py }
 Invoke-Stage "glossary ratchet" { & $py "scripts/glossary_ratchet.py" }
 Invoke-Stage "personal data ratchet" { & $py "scripts/personal_data_ratchet.py" }
+Invoke-Stage "start here ratchet" { & $py "scripts/start_here_ratchet.py" }
 # Runtime write probe, first half: what already sits untracked or ignored under
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
