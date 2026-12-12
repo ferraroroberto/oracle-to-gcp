@@ -36,8 +36,8 @@ doc_refs_trees = { src = "scripts/doc_refs/doc_refs_trees.py", sha = "480893038d
 dead_code_ratchet = { src = "scripts/ratchets/dead_code_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/dead_code_ratchet.py" }
 static_ratchet = { src = "scripts/ratchets/static_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/static_ratchet.py" }
 comment_ratchet = { src = "scripts/ratchets/comment_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/comment_ratchet.py" }
-conventions_ratchet = { src = "scripts/ratchets/conventions_ratchet.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/conventions_ratchet.py" }
-conventions_readers = { src = "scripts/conventions_readers.py", sha = "6484c6aeb78e44610636af1662d9ce78969ca8bd", dest = "scripts/conventions_readers.py" }
+conventions_ratchet = { src = "scripts/ratchets/conventions_ratchet.py", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "scripts/conventions_ratchet.py" }
+conventions_readers = { src = "scripts/ratchets/conventions_readers.py", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "scripts/conventions_readers.py" }
 conventions_state = { src = "scripts/conventions_state.py", sha = "4d0b0ff30e23eb95c73c4b0b1517ec6a43d3a836", dest = "scripts/conventions_state.py" }
 paced_browser = { src = "tests/e2e/_paced_browser.py", sha = "f911e1c5adc679fee1522e748d9f4fc4c140561d", dest = "tests/e2e/_paced_browser.py" }
 classify_e2e = { src = "scripts/classify_e2e.py", sha = "f911e1c5adc679fee1522e748d9f4fc4c140561d", dest = "scripts/classify_e2e.py" }
@@ -59,7 +59,7 @@ fleet_glossary = { src = "docs/fleet-glossary.md", sha = "a43dfb7c90ac6b2d30b70f
 glossary_ratchet = { src = "scripts/ratchets/glossary_ratchet.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/glossary_ratchet.py" }
 conventions_hub = { src = "scripts/ratchets/conventions_hub.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/conventions_hub.py" }
 comment_ratchet_doc = { src = "docs/comment-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/comment-ratchet.md" }
-conventions_ratchet_doc = { src = "docs/conventions-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/conventions-ratchet.md" }
+conventions_ratchet_doc = { src = "docs/conventions-ratchet.md", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "docs/conventions-ratchet.md" }
 dead_code_ratchet_doc = { src = "docs/dead-code-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/dead-code-ratchet.md" }
 doc_refs_ratchet_doc = { src = "docs/doc-refs-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/doc-refs-ratchet.md" }
 docs_ratchet_doc = { src = "docs/docs-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/docs-ratchet.md" }
@@ -164,6 +164,7 @@ baseline = ".ratchets/comment.json"
 #   no-window         -- the app and its tests run on Windows and spawn subprocesses.
 #   logging-not-print -- the project convention is `logging`, not print(), in app/ and src/.
 #   no-drive-path     -- the project convention is no hardcoded paths.
+#   hub-client-id     -- src/llm_client.py calls the local LLM hub; each request names its feature.
 # secret-compare and git-wrapper are off: the repo has no constant-time-compare or
 # git-wrapper helper for them to route calls through. A check that cannot run (exit 3) is
 # NOT CONFIRMED and fails, never a pass. Mechanism + limits: project-scaffolding
@@ -173,7 +174,7 @@ history_phrases = true
 [conventions_ratchet]
 enabled  = true
 baseline = ".ratchets/conventions.json"
-rules    = ["no-window", "logging-not-print", "no-drive-path", "subprocess-timeout", "browser-per-iteration", "state-literal", "state-set-repeat", "state-write", "path-sep", "launcher-tmp-ignored"]
+rules    = ["no-window", "logging-not-print", "no-drive-path", "subprocess-timeout", "browser-per-iteration", "state-literal", "state-set-repeat", "state-write", "path-sep", "launcher-tmp-ignored", "hub-client-id"]
 
 # Declared state machines: the state rules never report a module listed here.
 [[state_machines]]

@@ -22,7 +22,7 @@ class _FakeLLMClient:
         self.response_text = response_text
         self.calls: list[tuple[str, str]] = []
 
-    def complete(self, system_message: str, user_message: str) -> _FakeLLMResponse:
+    def complete(self, system_message: str, user_message: str, *, feature: str) -> _FakeLLMResponse:
         self.calls.append((system_message, user_message))
         return _FakeLLMResponse(text=self.response_text)
 

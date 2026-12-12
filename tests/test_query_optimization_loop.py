@@ -24,7 +24,7 @@ class _SequentialFakeLLMClient:
         self.responses = responses
         self.calls = 0
 
-    def complete(self, system_message: str, user_message: str) -> _FakeLLMResponse:
+    def complete(self, system_message: str, user_message: str, *, feature: str) -> _FakeLLMResponse:
         text = self.responses[min(self.calls, len(self.responses) - 1)]
         self.calls += 1
         return _FakeLLMResponse(text=text)

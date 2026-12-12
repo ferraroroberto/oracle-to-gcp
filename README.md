@@ -103,6 +103,8 @@ http://127.0.0.1:8000/v1/chat/completions
 
 The **Connection Configuration** tab's "Request format" selector switches this to the Anthropic-shape `/v1/messages` endpoint instead (`request_format: "anthropic_messages"` in `config/pipeline.json`) — useful when pointing `LLM_BASE_URL` at a hub or provider that only speaks the Anthropic Messages API.
 
+Every hub request carries `X-Client-Id: oracle-to-gcp/<feature>` (`sql-translation`, `query-cost-audit` or `query-optimization`), so the hub's request log shows which feature sent it. The conventions ratchet's `hub-client-id` rule fails the gate on a hub call without it.
+
 Default model:
 
 ```text

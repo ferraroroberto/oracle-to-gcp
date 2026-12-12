@@ -50,6 +50,7 @@ The rules (each one quotes its global-instruction line in docs/conventions-ratch
     instance (`conn.replace`) is not seen;
   * `browser-per-iteration` -- a Playwright browser or context opened inside a loop body;
   * `path-sep` -- a path a regex parsed (a `.bat`'s `scripts\\run.py`) joined with its backslashes kept;
+  * `sleep-poll` -- a sleep in a test's wait loop (a `while` test, `break` or `return`): join the work instead;
   * `host-identity` -- a test reading the real account name or home folder (`getpass.getuser()`,
     `os.getlogin()`, `pwd.getpw*`, `Path.home()`, `expanduser` on a `~` path, or `USERNAME`/`HOME`/...
     through `os.environ[...]`, `os.environ.get` or `os.getenv`); checked in test modules only, because
@@ -63,7 +64,7 @@ The rules (each one quotes its global-instruction line in docs/conventions-ratch
     images and uploads) unignored; about the repo too, so no exempt marker.
 
 Test modules (and every file under a `tests/` or `test/` folder) are skipped by every rule except
-`no-window` and `browser-per-iteration`; `host-identity` reads only them. A single call keeps its exception
+`no-window` and `browser-per-iteration`; `sleep-poll` and `host-identity` read only them. A single call keeps its exception
 with a `# <rule>-exempt: <reason>` comment on its own lines or in the comment block right above it (in a
 web file `<!-- ... -->`, `// ...` or `/* ... */`); a marker with no reason exempts nothing.
 
@@ -175,12 +176,12 @@ GIT_TIMEOUT_S = 120
 
 RULES = ("no-window", "logging-not-print", "no-drive-path", "secret-compare", "git-wrapper",
          "password-input-vendored", "nav-standalone-head", "chip-class", "login-lockout", "no-pwsh-stub",
-         "must-use", "subprocess-timeout", "browser-per-iteration", "path-sep", "host-identity", "state-literal", "state-set-repeat", "state-write",
+         "must-use", "subprocess-timeout", "browser-per-iteration", "sleep-poll", "path-sep", "host-identity", "state-literal", "state-set-repeat", "state-write",
          "env-ignored", "launcher-tmp-ignored", "hub-client-id")
 #: The rules a test module is held to; fixtures legitimately spell drive paths, raw compares and raw git.
 TEST_RULES = frozenset({"no-window", "browser-per-iteration"})
-#: The rules only a test module is held to: app code reads the real host on purpose.
-TEST_ONLY_RULES = frozenset({"host-identity"})
+#: The rules only a test module is held to: app code reads the real host, and paces its loops, on purpose.
+TEST_ONLY_RULES = frozenset({"host-identity", "sleep-poll"})
 #: The rules read from web files rather than Python source.
 WEB_RULES = frozenset({"password-input-vendored", "nav-standalone-head", "chip-class"})
 WEB_SUFFIXES = (".html", ".htm", ".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx", ".vue", ".svelte",
