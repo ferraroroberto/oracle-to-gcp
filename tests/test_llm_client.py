@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from src import llm_client as llm_client_module
-from src.llm_client import LocalHubClient
+from src.llm_client import CLIENT_ID_PREFIX, LocalHubClient
 
 
 class _FakeResponse:
@@ -121,7 +121,7 @@ def test_every_hub_request_names_its_feature_in_x_client_id(monkeypatch: pytest.
     client = LocalHubClient(base_url="http://127.0.0.1:8000")
 
     client.complete("system", "user", feature="query-cost-audit")
-    assert captured["headers"]["X-client-id"] == "oracle-to-gcp/query-cost-audit"
+    assert captured["headers"]["X-client-id"] == f"{CLIENT_ID_PREFIX}/query-cost-audit"
 
     client.translate("SELECT 1 FROM dual", {})
-    assert captured["headers"]["X-client-id"] == "oracle-to-gcp/sql-translation"
+    assert captured["headers"]["X-client-id"] == f"{CLIENT_ID_PREFIX}/sql-translation"

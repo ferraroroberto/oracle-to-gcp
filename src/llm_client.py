@@ -14,6 +14,7 @@ from src.pipeline_config import LLMConfig
 from src.secrets import get_env_secret
 
 # The hub logs this on every request row, so each feature that calls it stays traceable.
+# term-app-exempt: the hub-client-id convention requires this public repo's own name here
 CLIENT_ID_PREFIX = "oracle-to-gcp"
 
 
