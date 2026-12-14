@@ -118,8 +118,7 @@ def _seed_bigquery(path: Path, oracle_path: Path) -> None:
             );
             """
         )
-        escaped = str(oracle_path).replace("'", "''")
-        conn.execute(f"ATTACH DATABASE '{escaped}' AS oracle_src")
+        conn.execute("ATTACH DATABASE ? AS oracle_src", (str(oracle_path),))
         conn.execute("INSERT INTO raw_sales_orders SELECT * FROM oracle_src.sales_orders")
         conn.execute("INSERT INTO raw_customer_segments SELECT * FROM oracle_src.customer_segments")
         conn.commit()

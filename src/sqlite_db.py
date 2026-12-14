@@ -9,12 +9,26 @@ the connection, and the file handle Windows locks, open.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
 
 from src.fs_write import require_runtime_path
+
+_IDENTIFIER_RE = re.compile(r"[^\W\d][\w$]*")
+
+
+def quote_identifier(name: str) -> str:
+    """Quote a table name for SQL text, refusing anything but a plain name.
+
+    SQLite cannot bind an identifier as a parameter, so a name that goes into a
+    statement passes through here first.
+    """
+    if not _IDENTIFIER_RE.fullmatch(name):
+        raise ValueError(f"not a plain SQL identifier: {name!r}")
+    return f'"{name}"'
 
 
 def connect_sqlite(path: str | Path) -> sqlite3.Connection:

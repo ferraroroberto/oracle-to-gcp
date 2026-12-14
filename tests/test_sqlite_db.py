@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src.sqlite_db import connect_sqlite, transaction
+from src.sqlite_db import connect_sqlite, quote_identifier, transaction
 
 
 def _rows(path: Path) -> list[tuple[str]]:
@@ -51,3 +51,14 @@ def test_a_failed_transaction_rolls_back_and_closes(db: Path) -> None:
     with pytest.raises(sqlite3.ProgrammingError):
         conn.execute("SELECT 1")  # closed
     db.unlink()  # no handle left open: Windows refuses to delete a file still held
+
+
+@pytest.mark.parametrize("name", ["sales_orders", "_tmp", "v$session", "order"])
+def test_quote_identifier_quotes_a_plain_name(name: str) -> None:
+    assert quote_identifier(name) == f'"{name}"'
+
+
+@pytest.mark.parametrize("name", ["", "1st", "a b", 't"; DROP TABLE t; --', "a.b", "t\n"])
+def test_quote_identifier_refuses_anything_else(name: str) -> None:
+    with pytest.raises(ValueError, match="not a plain SQL identifier"):
+        quote_identifier(name)
