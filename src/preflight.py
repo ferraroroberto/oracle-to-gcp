@@ -11,6 +11,7 @@ from src import get_logger
 from src.pipeline_config import PipelineConfig
 from src.sql_models import SqlUnit
 from src.sql_processing import classify_column, type_family
+from src.sqlite_db import quote_identifier
 from src.table_registry import (
     ColumnMapping,
     DerivedMappingState,
@@ -209,8 +210,11 @@ def _column_mapping(
 
 
 def _table_columns(conn: sqlite3.Connection, table: str) -> dict[str, str]:
+    # A refused name raises: an empty column set on both sides would read as compatible.
+    name = quote_identifier(table)
     try:
-        rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+        # security-exempt: SQLite cannot bind a table name; quote_identifier refuses all but a plain one
+        rows = conn.execute(f"PRAGMA table_info({name})").fetchall()
     except sqlite3.Error:
         return {}
     return {str(row["name"]).lower(): str(row["type"] or "").upper() for row in rows}
@@ -223,7 +227,13 @@ def _now_iso() -> str:
 def _table_reachable(conn: sqlite3.Connection, table: str) -> bool | None:
     """Probe one table: True if it answers, False if it is absent, None if the probe could not run."""
     try:
-        conn.execute(f"SELECT * FROM {table} LIMIT 1").fetchone()
+        name = quote_identifier(table)
+    except ValueError as exc:
+        log.warning("⚠️ probe refused: %s", exc)
+        return None
+    try:
+        # security-exempt: SQLite cannot bind a table name; quote_identifier refuses all but a plain one
+        conn.execute(f"SELECT * FROM {name} LIMIT 1").fetchone()
     except sqlite3.OperationalError as exc:
         if "no such table" in str(exc):
             return False

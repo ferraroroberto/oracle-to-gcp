@@ -8,7 +8,7 @@ import pytest
 
 from src.mock_environment import bootstrap_mock_environment
 from src.pipeline_config import load_pipeline_config
-from src.preflight import _table_reachable, run_table_preflight
+from src.preflight import _table_columns, _table_reachable, run_table_preflight
 from src.sql_processing import build_units
 from src.sqlite_db import connect_sqlite
 from src.table_registry import (
@@ -232,3 +232,14 @@ def test_preflight_reports_unknown_when_a_probe_could_not_run(tmp_path) -> None:
 
     assert not result.can_run
     assert result.messages == ["sales_orders: unknown (bigquery_probe_failed)"]
+
+
+@pytest.mark.parametrize("name", ["present WHERE 1 = 0", "'present'"])
+def test_preflight_statements_refuse_a_non_plain_table_name(name: str) -> None:
+    conn = connect_sqlite(":memory:")
+    conn.execute("CREATE TABLE present (id INTEGER)")
+
+    assert _table_reachable(conn, name) is None
+    with pytest.raises(ValueError, match="not a plain SQL identifier"):
+        _table_columns(conn, name)
+    conn.close()
