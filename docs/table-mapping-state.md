@@ -25,7 +25,7 @@ The SQLite schema and CSV columns are unchanged. `status` is the stored operator
 Two behaviours follow from that:
 
 - A manual `blocked` survives a successful probe. `update_reachability` records probe facts and never rewrites `status`.
-- Every preflight re-probes both sides. A stored reachable flag is history; a probe that now fails makes the mapping `blocked` (the table is absent) or `unknown` (the probe could not run, for example a database error other than "no such table").
+- Every preflight re-probes both sides. A stored reachable flag is history; a probe that now fails makes the mapping `blocked` (the table is absent) or `unknown` (the probe could not run, for example a database error other than "no such table", or a registry table name that `quote_identifier` refuses).
 
 An unknown probe has no column to live in, so preflight passes it to the derive function as `oracle_probe_failed` / `bigquery_probe_failed` for that run only; it is not stored.
 
