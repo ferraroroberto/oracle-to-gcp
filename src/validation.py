@@ -11,6 +11,7 @@ from src.sql_processing import (
     extract_targets,
     oracle_sqlite_runtime_sql,
 )
+from src.sqlite_db import quote_identifier
 
 
 def assert_rowcount_parity(
@@ -25,8 +26,8 @@ def assert_rowcount_parity(
         target = mapping.get(source)
         if target is None:
             continue
-        oracle_count = oracle_conn.execute(f"SELECT COUNT(*) FROM {source}").fetchone()[0]
-        bq_count = bigquery_conn.execute(f"SELECT COUNT(*) FROM {target}").fetchone()[0]
+        oracle_count = _count_rows(oracle_conn, source)
+        bq_count = _count_rows(bigquery_conn, target)
         checks.append({"source": source, "target": target, "oracle": oracle_count, "bigquery": bq_count})
         if oracle_count != bq_count:
             raise ValueError(f"row-count mismatch for {source}: oracle={oracle_count}, bigquery={bq_count}")
@@ -37,7 +38,9 @@ def execute_oracle_unit(conn: sqlite3.Connection, sql: str) -> list[dict[str, An
     """Execute an Oracle-ish unit on the SQLite Oracle mock."""
     runtime_sql = oracle_sqlite_runtime_sql(sql)
     for target in extract_targets(runtime_sql):
-        conn.execute(f"DROP TABLE IF EXISTS {target}")
+        name = quote_identifier(target)
+        # security-exempt: SQLite cannot bind a table name; quote_identifier refuses all but a plain one
+        conn.execute(f"DROP TABLE IF EXISTS {name}")
     cursor = conn.execute(runtime_sql)
     conn.commit()
     if cursor.description:
@@ -124,8 +127,14 @@ def fingerprint_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _count_rows(conn: sqlite3.Connection, table: str) -> int:
+    name = quote_identifier(table)
+    # security-exempt: SQLite cannot bind a table name; quote_identifier refuses all but a plain one
+    return conn.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]
+
+
 def _table_rows(conn: sqlite3.Connection, table: str) -> list[dict[str, Any]]:
-    cursor = conn.execute(f"SELECT * FROM {table}")
+    cursor = conn.execute(f"SELECT * FROM {quote_identifier(table)}")
     return _rows(cursor)
 
 

@@ -240,3 +240,10 @@ def test_run_writes_a_stable_latest_report_the_audit_templates_read(tmp_path) ->
     for template in ("query_cost_audit_config.json", "query_optimization_loop_config.json"):
         audit_config = json.loads((ROOT_DIR / "config" / "audits" / template).read_text(encoding="utf-8"))
         assert Path(audit_config["input"]["path"]).name == LATEST_RUN_REPORT_NAME
+
+
+def test_mock_environment_attaches_a_path_with_a_quote_in_it(tmp_path) -> None:
+    paths = bootstrap_mock_environment(tmp_path / "it's here")
+
+    with connect_sqlite(paths["bigquery_db"]) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM raw_sales_orders").fetchone()[0] == 6
