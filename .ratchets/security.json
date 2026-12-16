@@ -1,6 +1,4 @@
 {
   "version": 1,
-  "entries": [
-    {"key": "semgrep:sql-built-from-values:src/table_registry.py:3fceb68b32ed", "file": "src/table_registry.py"}
-  ]
+  "entries": []
 }
