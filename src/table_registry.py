@@ -385,6 +385,7 @@ def list_column_mappings(
         params.append(oracle_table.lower())
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     with transaction(db_path) as conn:
+        # security-exempt: {where} joins only the fixed clauses above; every value is a bound parameter
         rows = conn.execute(
             f"""
             SELECT oracle_schema, oracle_table, oracle_column, oracle_type,
