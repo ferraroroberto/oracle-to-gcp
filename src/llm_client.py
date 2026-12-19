@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import time
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
 from src.config import LLM_BASE_URL, LLM_MAX_TOKENS, LLM_MODEL, LLM_TIMEOUT_SECONDS
 from src.pipeline_config import LLMConfig
+from src.safe_outbound import OutboundRefused, fetch
 from src.secrets import get_env_secret
 
 # The hub logs this on every request row, so each feature that calls it stays traceable.
@@ -126,21 +126,34 @@ class LocalHubClient:
             }
             extract_text = _extract_openai_chat_text
 
-        request = urllib.request.Request(
-            endpoint,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": self._authorization_header(),
-                "X-Client-Id": f"{CLIENT_ID_PREFIX}/{feature}",
-            },
-            method="POST",
-        )
         started = time.perf_counter()
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            # The hub is a sibling service on this PC whose URL is an editable setting, so the call goes
+            # through the SSRF-safe helper with loopback allowed: a setting that names the LAN or a cloud
+            # metadata address is refused instead of fetched.
+            response = fetch(
+                endpoint,
+                method="POST",
+                body=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": self._authorization_header(),
+                    "X-Client-Id": f"{CLIENT_ID_PREFIX}/{feature}",
+                },
+                timeout=self.timeout,
+                allow_loopback=True,
+            )
+            if not 200 <= response.status < 300:
+                raise OSError(f"HTTP Error {response.status}")
+            body = json.loads(response.body.decode("utf-8"))
+        except (
+            OSError,
+            OutboundRefused,
+            http.client.HTTPException,
+            TimeoutError,
+            UnicodeDecodeError,
+            json.JSONDecodeError,
+        ) as exc:
             return LLMResponse(
                 text="",
                 provider="local-hub",

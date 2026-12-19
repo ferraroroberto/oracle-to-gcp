@@ -92,6 +92,8 @@ The **Connection Configuration** tab's "Request format" selector switches this t
 
 Every hub request carries an `X-Client-Id: <repo>/<feature>` header, with this repository's name and the calling feature (`sql-translation`, `query-cost-audit` or `query-optimization`), so the hub's request log shows which feature sent it. The conventions ratchet's `hub-client-id` rule fails the gate on a hub call without it.
 
+The call goes through the vendored `src/safe_outbound.py`: the hub may be on this PC (loopback) or at a public address, and a `base_url` naming a LAN or cloud-metadata address is refused (the run reports the refusal and falls back to the local translator).
+
 Default model:
 
 ```text
