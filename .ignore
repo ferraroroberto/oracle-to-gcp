@@ -46,5 +46,9 @@
 /scripts/structure_layout.py
 /scripts/structure_ratchet.py
 /scripts/windows_only_ratchet.py
+/src/safe_outbound.py
+/src/webhook_replay.py
 /tests/e2e/_paced_browser.py
+/tests/security/_security_contract.py
+/tests/security/test_security_contract.py.template
 # END vendored-copies
