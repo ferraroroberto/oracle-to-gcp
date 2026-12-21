@@ -1,6 +1,6 @@
 # Layout
 
-Where code goes. The root layout is checked against the `streamlit` shape declared in `.fleet.toml`; the structure ratchet (`scripts/structure_ratchet.py`, run by the gate) fails on a file over 1,000 lines, a function over 100 lines, a directory past 40 modules, a `src` module importing `app`, or a root folder outside the shape plus the exceptions below. Existing offenders are recorded in `.structure-ratchet-baseline.json` at their current size and may not grow.
+Where code goes. The root layout is checked against the `streamlit` shape declared in `.fleet.toml`; the structure ratchet (`fleet_ratchets.structure_ratchet`, run by the gate) fails on a file over 1,000 lines, a function over 100 lines, a directory past 40 modules, a `src` module importing `app`, or a root folder outside the shape plus the exceptions below. Existing offenders are recorded in `.structure-ratchet-baseline.json` at their current size and may not grow.
 
 ## Top-level folders
 
