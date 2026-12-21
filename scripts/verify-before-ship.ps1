@@ -148,29 +148,29 @@ if (-not (Test-Path $py)) {
 Invoke-Stage "byte-compile"                       { & $py -m compileall -q app src tests }
 Invoke-Stage "ruff"                               { & $py -m ruff check . }
 # The wrapper maps the script's exit 3 to NOT CONFIRMED (tests/test_docs_ratchet_gate.py
-# pins it); call it, never scripts/docs_ratchet.py directly.
+# pins it); call it, never fleet_ratchets.docs_ratchet directly.
 Invoke-Stage "docs ratchet"                       { & $py -m scripts.docs_ratchet_gate }
 # Invoke-Stage fails on any non-zero exit, so the script's exit 3 (NOT CONFIRMED)
 # fails the gate instead of passing.
-Invoke-Stage "structure ratchet"                  { & $py scripts/structure_ratchet.py }
-Invoke-Stage "instruction ratchet"                { & $py scripts/instruction_ratchet.py }
-Invoke-Stage "doc-refs ratchet"                   { & $py scripts/doc_refs_ratchet.py }
-Invoke-Stage "dead-code ratchet"                  { & $py scripts/dead_code_ratchet.py }
-Invoke-Stage "static ratchet"                     { & $py scripts/static_ratchet.py }
-Invoke-Stage "comment ratchet"                    { & $py scripts/comment_ratchet.py }
-Invoke-Stage "conventions ratchet"                { & $py scripts/conventions_ratchet.py }
-Invoke-Stage "request budget ratchet"             { & $py scripts/request_budget_ratchet.py }
-Invoke-Stage "runtime write ratchet" { & $py scripts/runtime_write_ratchet.py }
-Invoke-Stage "windows-only ratchet"               { & $py scripts/windows_only_ratchet.py }
-Invoke-Stage "probe fake ratchet"                 { & $py scripts/probe_fake_ratchet.py }
-Invoke-Stage "glossary ratchet" { & $py "scripts/glossary_ratchet.py" }
-Invoke-Stage "personal data ratchet" { & $py "scripts/personal_data_ratchet.py" }
-Invoke-Stage "start here ratchet" { & $py "scripts/start_here_ratchet.py" }
-Invoke-Stage "security ratchet" { & $py "scripts/security_ratchet.py" }
+Invoke-Stage "structure ratchet"                  { & $py -m fleet_ratchets.structure_ratchet }
+Invoke-Stage "instruction ratchet"                { & $py -m fleet_ratchets.instruction_ratchet }
+Invoke-Stage "doc-refs ratchet"                   { & $py -m fleet_ratchets.doc_refs_ratchet }
+Invoke-Stage "dead-code ratchet"                  { & $py -m fleet_ratchets.dead_code_ratchet }
+Invoke-Stage "static ratchet"                     { & $py -m fleet_ratchets.static_ratchet }
+Invoke-Stage "comment ratchet"                    { & $py -m fleet_ratchets.comment_ratchet }
+Invoke-Stage "conventions ratchet"                { & $py -m fleet_ratchets.conventions_ratchet }
+Invoke-Stage "request budget ratchet"             { & $py -m fleet_ratchets.request_budget_ratchet }
+Invoke-Stage "runtime write ratchet" { & $py -m fleet_ratchets.runtime_write_ratchet }
+Invoke-Stage "windows-only ratchet"               { & $py -m fleet_ratchets.windows_only_ratchet }
+Invoke-Stage "probe fake ratchet"                 { & $py -m fleet_ratchets.probe_fake_ratchet }
+Invoke-Stage "glossary ratchet" { & $py -m fleet_ratchets.glossary_ratchet }
+Invoke-Stage "personal data ratchet" { & $py -m fleet_ratchets.personal_data_ratchet }
+Invoke-Stage "start here ratchet" { & $py -m fleet_ratchets.start_here_ratchet }
+Invoke-Stage "security ratchet" { & $py -m fleet_ratchets.security_ratchet }
 # Runtime write probe, first half: what already sits untracked or ignored under
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
-Invoke-Stage "runtime write probe (snapshot)" { & $py scripts/runtime_write_ratchet.py --snapshot $runtimeSnapshot }
+Invoke-Stage "runtime write probe (snapshot)" { & $py -m fleet_ratchets.runtime_write_ratchet --snapshot $runtimeSnapshot }
 Invoke-Stage "pytest (unit, non-e2e)"             { & $py -m pytest --ignore=tests/e2e }
 
 # e2e routing: run the browser slice the branch's diff vs main needs, not always
@@ -212,7 +212,7 @@ if ($tier -eq "skip") {
     $label = if ($e2eBrowsers) { $e2eBrowsers } else { "suite-default" }
     Invoke-Stage "pytest e2e (${tier}: $e2eTarget, $label)" { & $py -m pytest @e2eArgs }
 }
-Invoke-Stage "runtime write probe" { & $py scripts/runtime_write_ratchet.py --probe $runtimeSnapshot }
+Invoke-Stage "runtime write probe" { & $py -m fleet_ratchets.runtime_write_ratchet --probe $runtimeSnapshot }
 
 Write-Host ""
 Write-Host "[PASS] all checks green - safe to ship." -ForegroundColor Green

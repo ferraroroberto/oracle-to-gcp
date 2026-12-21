@@ -73,7 +73,7 @@ def test_the_pre_ship_gate_calls_the_wrapper_not_the_script():
     assert "docs_ratchet.py" not in ratchet[0]
 
 
-def test_the_ratchet_is_declared_and_its_script_is_vendored():
+def test_the_ratchet_is_declared():
     fleet = tomllib.loads((REPO_ROOT / ".fleet.toml").read_text(encoding="utf-8"))
     assert fleet["docs_ratchet"]["enabled"] is True
     assert (REPO_ROOT / fleet["docs_ratchet"]["baseline"]).is_file()

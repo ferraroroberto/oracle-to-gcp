@@ -1,8 +1,8 @@
-r"""The gate's docs-ratchet stage: run the vendored script, map its exit code.
+r"""The gate's docs-ratchet stage: run the package module, map its exit code.
 
     & .\.venv\Scripts\python.exe -m scripts.docs_ratchet_gate
 
-`scripts/docs_ratchet.py` (vendored, never edited here) exits 0 on a pass, 1 when
+`fleet_ratchets.docs_ratchet` (the pinned package) exits 0 on a pass, 1 when
 a history marker or the README size rose above the baseline, 2 on a bad table or
 baseline and 3 when it could not establish the count (git unusable, a file that
 is not UTF-8, a fence or comment that never closes). Exit 3 means nothing was
@@ -20,8 +20,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import fleet_ratchets
+
+_RATCHETS = __import__("pathlib").Path(fleet_ratchets.__path__[0])
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = REPO_ROOT / "scripts" / "docs_ratchet.py"
+SCRIPT = _RATCHETS / "docs_ratchet.py"
 
 # A Markdown line scan over a few dozen files takes under a second; the bound
 # only turns a hung child into NOT CONFIRMED instead of a stuck gate.
