@@ -30,7 +30,7 @@ def test_invoke_stage_fails_on_every_non_zero_exit(gate_text):
 @pytest.mark.parametrize("script", DIRECT_STAGES)
 def test_each_ratchet_runs_as_a_gate_stage(gate_text, script):
     assert re.search(
-        rf'^Invoke-Stage "[^"]+"\s+\{{ & \$py scripts/{script}\.py \}}\s*$',
+        rf'^Invoke-Stage "[^"]+"\s+\{{ & \$py -m fleet_ratchets\.{script} \}}\s*$',
         gate_text,
         re.MULTILINE,
     )
