@@ -10,3 +10,6 @@ target-version = "py312"
 # the defaults intact and adds UP, which is the fleet's baseline strictness.
 extend-select = ["UP"]
 
+[tool.ruff.lint.isort]
+# Shared helpers arrive on `src` from the fleet-helpers package, so ruff cannot see their files.
+known-first-party = ["src"]
