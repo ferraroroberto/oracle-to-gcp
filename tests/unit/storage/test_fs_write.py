@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from src.fs_write import (
+from src.storage.fs_write import (
     CODE_FOLDERS,
     ROOT_DIR,
     ensure_dir,
     require_runtime_path,
     write_text_file,
 )
-from src.sqlite_db import connect_sqlite
+from src.storage.sqlite_db import connect_sqlite
 
 
 def test_helpers_write_outside_the_code_folders(tmp_path: Path) -> None:

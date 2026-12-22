@@ -6,7 +6,7 @@ import re
 import sqlite3
 from collections.abc import Iterable
 
-from src.sql_models import SqlUnit
+from src.translation.sql_models import SqlUnit
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _SELECT_INTO_RE = re.compile(
@@ -150,7 +150,7 @@ def type_family(raw_type: str) -> str:
     """Normalize an Oracle/BigQuery type string to a migration-relevant family.
 
     Single source of truth for column type-family classification — shared by
-    ``src.preflight``'s compatibility check and
+    ``src.tables.preflight``'s compatibility check and
     ``tests.audits.schema_compatibility_audit``'s column comparison.
     """
     normalized = raw_type.upper().strip()
@@ -176,7 +176,7 @@ def classify_column(oracle_family: str | None, bigquery_family: str | None) -> t
 
     Returns ``(status, note)`` with status one of ``extra_target``,
     ``missing_target``, ``type_mismatch`` or ``compatible``. Single source of
-    truth for the verdict — shared by ``src.preflight`` and
+    truth for the verdict — shared by ``src.tables.preflight`` and
     ``tests.audits.schema_compatibility_audit`` so both reach the same answer.
     """
     if oracle_family is None:

@@ -13,8 +13,6 @@ from typing import Any
 
 from src import get_logger
 from src.config import resolve_under_root
-from src.fs_write import write_text_file
-from src.lineage import render_lineage_markdown
 from src.mock_environment import (
     bootstrap_mock_environment,
     load_demo_script,
@@ -25,14 +23,22 @@ from src.pipeline_config import (
     load_pipeline_config,
     with_overrides,
 )
-from src.preflight import run_table_preflight
-from src.sql_models import RunReport, RunStatus, SqlUnit, UnitStatus, derive_run_status
-from src.sql_processing import build_units, materialize_variables
-from src.sqlite_db import connect_sqlite
-from src.table_registry import derive_mapping_state
+from src.storage.fs_write import write_text_file
+from src.storage.sqlite_db import connect_sqlite
+from src.tables.preflight import run_table_preflight
+from src.tables.table_registry import derive_mapping_state
 from src.trace import TraceRecorder
-from src.translator import TranslationEngine
-from src.validation import (
+from src.translation.lineage import render_lineage_markdown
+from src.translation.sql_models import (
+    RunReport,
+    RunStatus,
+    SqlUnit,
+    UnitStatus,
+    derive_run_status,
+)
+from src.translation.sql_processing import build_units, materialize_variables
+from src.translation.translator import TranslationEngine
+from src.translation.validation import (
     assert_rowcount_parity,
     compare_fingerprints,
     execute_bigquery_unit,

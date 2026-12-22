@@ -1,4 +1,4 @@
-"""Tests for the shared GCS upload/download helpers (src/gcs_io.py)."""
+"""Tests for the shared GCS upload/download helpers (src/storage/gcs_io.py)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from src import gcs_io
+from src.storage import gcs_io
 
 
 @pytest.fixture

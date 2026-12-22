@@ -114,7 +114,7 @@ the one writer of caller-chosen files and folders: ensure_dir, write_text_file, 
 
   subgraph testing["tests/ + scripts/"]
     GATE["scripts/verify-before-ship.ps1\ncompileall + ruff + ratchets + pytest (incl. e2e)"]
-    UNIT["tests/test_oracle_to_bigquery.py\ntests/test_schema_compatibility_audit.py\ntests/test_query_cost_audit.py\ntests/test_query_optimization_loop.py"]
+    UNIT["tests/test_oracle_to_bigquery.py\ntests/unit/audits/"]
     E2E["tests/e2e/test_smoke.py\nStreamlit boot smoke (Playwright)"]
   end
   GATE --> UNIT

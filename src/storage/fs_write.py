@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
 # Mirrors `code_folders` in .fleet.toml [runtime_write_ratchet]; the ratchet cannot
 # resolve a caller-supplied path, so this check enforces the same boundary at runtime.
 CODE_FOLDERS = ("src", "app", "scripts")

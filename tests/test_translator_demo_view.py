@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from src.pipeline_config import DEFAULT_PIPELINE_CONFIG_PATH
-from src.table_registry import TableMapping, list_mappings, upsert_mapping
+from src.tables.table_registry import TableMapping, list_mappings, upsert_mapping
 
 
 def _render_page() -> None:

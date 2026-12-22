@@ -30,7 +30,7 @@ import threading
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-from src.fs_write import ensure_dir
+from src.storage.fs_write import ensure_dir
 
 # ---------------------------------------------------------------------------
 # Paths & constants

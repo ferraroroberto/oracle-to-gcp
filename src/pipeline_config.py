@@ -15,7 +15,7 @@ from src.config import (
     ROOT_DIR,
     resolve_under_root,
 )
-from src.fs_write import ensure_dir, write_text_file
+from src.storage.fs_write import ensure_dir, write_text_file
 
 DEFAULT_PIPELINE_CONFIG_PATH = ROOT_DIR / "config" / "pipeline.json"
 

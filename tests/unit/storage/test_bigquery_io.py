@@ -1,4 +1,4 @@
-"""Tests for the shared BigQuery query/schema/load helpers (src/bigquery_io.py)."""
+"""Tests for the shared BigQuery query/schema/load helpers (src/storage/bigquery_io.py)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from unittest.mock import MagicMock
 import pandas as pd
 import pytest
 
-from src import bigquery_io
+from src.storage import bigquery_io
 
 
 class _FakeRow:

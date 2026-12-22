@@ -1,10 +1,10 @@
 """Standalone post-migration BigQuery query cost audit.
 
 Consumes a completed run's translated BigQuery statements (``RunReport.units``,
-``src/sql_models.py``), estimates the execution cost of each one, ranks the
+``src/translation/sql_models.py``), estimates the execution cost of each one, ranks the
 most expensive queries, writes a markdown report, and appends an LLM-generated
 optimization-suggestions section via the local hub client
-(``src/llm_client.py``). This mirrors ``schema_compatibility_audit.py``'s
+(``src/translation/llm_client.py``). This mirrors ``schema_compatibility_audit.py``'s
 config-driven, adapter-based shape: it runs against a real BigQuery connection
 (dry-run query stats), not the SQLite mock, since cost has no SQLite
 equivalent. It is invoked as a distinct, optional step after validation
@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from src import bigquery_io
 from src.config import LLM_BASE_URL, LLM_MODEL, LLM_TIMEOUT_SECONDS
-from src.llm_client import LocalHubClient
+from src.storage import bigquery_io
+from src.translation.llm_client import LocalHubClient
 from tests.audits._common import configure_logging as _configure_logging
 from tests.audits._common import load_json as _load_json
 

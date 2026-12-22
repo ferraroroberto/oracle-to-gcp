@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src.sqlite_db import connect_sqlite, quote_identifier, transaction
+from src.storage.sqlite_db import connect_sqlite, quote_identifier, transaction
 
 
 def _rows(path: Path) -> list[tuple[str]]:

@@ -192,11 +192,11 @@ Expected outputs are CSV and JSON files under `data/output/schema_audit/` unless
 - `column_report.csv` / `column_report.json` — one row per compared column.
 - `table_summary.csv` / `table_summary.json` — one row per table pair.
 
-This does not replace the mock pipeline preflight yet. The existing `src.preflight` path still blocks mock translation runs and persists compatibility rows into the SQLite table registry. The standalone audit is for proving the production metadata approach before wiring it into the main pipeline.
+This does not replace the mock pipeline preflight yet. The existing `src.tables.preflight` path still blocks mock translation runs and persists compatibility rows into the SQLite table registry. The standalone audit is for proving the production metadata approach before wiring it into the main pipeline.
 
 ## Standalone Query Cost Audit
 
-A second experimental, config-driven module runs *after* a run's translated statements have already validated — it is a post-migration optimization layer, not part of the translate-and-validate loop. It reads a run report's `units[].bq_sql` (`src/sql_models.py`), estimates the BigQuery execution cost of each statement, ranks the most expensive ones, writes a markdown report, and appends an LLM-generated optimization-suggestions section (partitioning, clustering, rewrite ideas) using the same local hub client as translation (`src/llm_client.py`).
+A second experimental, config-driven module runs *after* a run's translated statements have already validated — it is a post-migration optimization layer, not part of the translate-and-validate loop. It reads a run report's `units[].bq_sql` (`src/translation/sql_models.py`), estimates the BigQuery execution cost of each statement, ranks the most expensive ones, writes a markdown report, and appends an LLM-generated optimization-suggestions section (partitioning, clustering, rewrite ideas) using the same local hub client as translation (`src/translation/llm_client.py`).
 
 The default config template lives at:
 
@@ -221,7 +221,7 @@ Set `llm.enabled` to `false` to skip the optimization-suggestions pass (e.g. whe
 
 ## Standalone Query Optimization Loop
 
-A third experimental module closes the loop the query cost audit deliberately leaves open: instead of a one-shot suggestions report, it iterates. For each query it asks the local hub for a cost-optimized rewrite, executes the candidate, and validates that it still produces the *same result* as the current accepted query using the same fingerprint comparison the mock pipeline uses (`src/validation.py::compare_fingerprints` — row count, per-column numeric sums, grouped count/sum). A candidate is only adopted if it validates **and** is strictly cheaper than the current baseline; a failed validation rolls back to the last accepted query and stops the loop immediately, never silently replacing the baseline.
+A third experimental module closes the loop the query cost audit deliberately leaves open: instead of a one-shot suggestions report, it iterates. For each query it asks the local hub for a cost-optimized rewrite, executes the candidate, and validates that it still produces the *same result* as the current accepted query using the same fingerprint comparison the mock pipeline uses (`src/translation/validation.py::compare_fingerprints` — row count, per-column numeric sums, grouped count/sum). A candidate is only adopted if it validates **and** is strictly cheaper than the current baseline; a failed validation rolls back to the last accepted query and stops the loop immediately, never silently replacing the baseline.
 
 The loop stops on any of three conditions:
 
@@ -254,7 +254,7 @@ Set `llm.enabled` to `false` to leave every query at its baseline (zero iteratio
 
 ## Shared Fleet-Wide GCP IO Helpers
 
-`src/gcs_io.py` and `src/bigquery_io.py` are this repo's canonical, real (non-mock) Google Cloud Storage and BigQuery IO helpers — the shared implementation other fleet repos with duplicate ad hoc GCS/BigQuery code should consume instead of hand-rolling their own. Both lazily import `google-cloud-storage` / `google-cloud-bigquery` inside each function (same convention as the schema audit's Oracle/BigQuery adapters above), so the mock pipeline never requires them to be installed, and both authenticate via Application Default Credentials or `GOOGLE_APPLICATION_CREDENTIALS`.
+`src/storage/gcs_io.py` and `src/storage/bigquery_io.py` are this repo's canonical, real (non-mock) Google Cloud Storage and BigQuery IO helpers — the shared implementation other fleet repos with duplicate ad hoc GCS/BigQuery code should consume instead of hand-rolling their own. Both lazily import `google-cloud-storage` / `google-cloud-bigquery` inside each function (same convention as the schema audit's Oracle/BigQuery adapters above), so the mock pipeline never requires them to be installed, and both authenticate via Application Default Credentials or `GOOGLE_APPLICATION_CREDENTIALS`.
 
 - `gcs_io.py` — `upload_file`, `upload_string`, `download_file`, `download_bytes`, `download_prefix`, all operating on `gs://bucket/path` URIs.
 - `bigquery_io.py` — `run_query` (parameterized query execution), `dry_run_bytes` (uncached dry-run byte estimate), `execute_script` (multi-statement scripts), `fetch_table_schema`, `load_dataframe`, and `compare_dataframe_schema` (schema-compatibility checks with type coercion for loading a DataFrame into an existing BigQuery table).

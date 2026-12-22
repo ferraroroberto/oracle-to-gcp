@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-GATE = Path(__file__).resolve().parents[1] / "scripts" / "verify-before-ship.ps1"
+GATE = Path(__file__).resolve().parents[3] / "scripts" / "verify-before-ship.ps1"
 
 DIRECT_STAGES = ["static_ratchet", "comment_ratchet", "conventions_ratchet", "probe_fake_ratchet"]
 

@@ -9,10 +9,8 @@ from typing import Any
 
 from src import get_logger
 from src.pipeline_config import PipelineConfig
-from src.sql_models import SqlUnit
-from src.sql_processing import classify_column, type_family
-from src.sqlite_db import quote_identifier
-from src.table_registry import (
+from src.storage.sqlite_db import quote_identifier
+from src.tables.table_registry import (
     ColumnMapping,
     DerivedMappingState,
     MappingState,
@@ -24,6 +22,8 @@ from src.table_registry import (
     seed_from_mapping_dict,
     update_reachability,
 )
+from src.translation.sql_models import SqlUnit
+from src.translation.sql_processing import classify_column, type_family
 
 log = get_logger("preflight")
 

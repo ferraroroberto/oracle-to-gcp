@@ -3,7 +3,7 @@
 A direct follow-on to ``query_cost_audit.py``: instead of a one-shot
 "suggest improvements" report, this module asks the local LLM hub for a
 cost-optimized rewrite of each query, executes the candidate, validates it
-against the previous accepted result set via ``src.validation.compare_fingerprints``,
+against the previous accepted result set via ``src.translation.validation.compare_fingerprints``,
 and only adopts it if the result set is unchanged. The loop stops on a
 validation failure (rolling back to the last accepted query), on diminishing
 returns (marginal cost improvement below a threshold for N consecutive
@@ -22,10 +22,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from src import bigquery_io
-from src.llm_client import LocalHubClient, _strip_sql_fence
-from src.sqlite_db import transaction
-from src.validation import compare_fingerprints
+from src.storage import bigquery_io
+from src.storage.sqlite_db import transaction
+from src.translation.llm_client import LocalHubClient, _strip_sql_fence
+from src.translation.validation import compare_fingerprints
 from tests.audits._common import configure_logging as _configure_logging
 from tests.audits._common import load_json as _load_json
 from tests.audits.query_cost_audit import (

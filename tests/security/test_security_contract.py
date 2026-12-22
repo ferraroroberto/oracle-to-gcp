@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from fleet_ratchets.security_contract import assert_redirect_to_metadata_refused
 
-from src import llm_client
 from src.safe_outbound import OutboundRefused
+from src.translation import llm_client
 
 # security-contract-exempt: replay: the app serves no webhook route; it is a local Streamlit UI and calls out only to the LLM hub.
 # security-contract-exempt: ticket: the app opens no WebSocket and mints no ticket; Streamlit's own session socket is framework-owned and carries no app credential.

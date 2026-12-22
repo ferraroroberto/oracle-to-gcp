@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.sql_models import SqlUnit
+from src.translation.sql_models import SqlUnit
 
 
 def compute_stages(units: list[SqlUnit]) -> dict[str, int]:

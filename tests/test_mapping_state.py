@@ -8,10 +8,9 @@ import pytest
 
 from src.mock_environment import bootstrap_mock_environment
 from src.pipeline_config import load_pipeline_config
-from src.preflight import _table_columns, _table_reachable, run_table_preflight
-from src.sql_processing import build_units
-from src.sqlite_db import connect_sqlite
-from src.table_registry import (
+from src.storage.sqlite_db import connect_sqlite
+from src.tables.preflight import _table_columns, _table_reachable, run_table_preflight
+from src.tables.table_registry import (
     HOLD_STATUS,
     MappingReason,
     MappingState,
@@ -21,6 +20,7 @@ from src.table_registry import (
     update_reachability,
     upsert_mapping,
 )
+from src.translation.sql_processing import build_units
 
 STAMP = "2026-01-01T00:00:00+00:00"
 
