@@ -147,7 +147,7 @@ if (-not (Test-Path $py)) {
 
 Invoke-Stage "byte-compile"                       { & $py -m compileall -q app src tests }
 Invoke-Stage "ruff"                               { & $py -m ruff check . }
-# The wrapper maps the script's exit 3 to NOT CONFIRMED (tests/test_docs_ratchet_gate.py
+# The wrapper maps the script's exit 3 to NOT CONFIRMED (tests/unit/gate/test_docs_ratchet_gate.py
 # pins it); call it, never fleet_ratchets.docs_ratchet directly.
 Invoke-Stage "docs ratchet"                       { & $py -m scripts.docs_ratchet_gate }
 # Invoke-Stage fails on any non-zero exit, so the script's exit 3 (NOT CONFIRMED)

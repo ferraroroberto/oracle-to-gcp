@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ROOT_DIR, resolve_under_root
-from src.fs_write import ensure_dir
-from src.sqlite_db import transaction
+from src.storage.fs_write import ensure_dir
+from src.storage.sqlite_db import transaction
 
 DEFAULT_REGISTRY_PATH = ROOT_DIR / "data" / "table_registry.db"
 CSV_COLUMNS = [

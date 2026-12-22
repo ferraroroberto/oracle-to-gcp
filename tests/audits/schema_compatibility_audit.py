@@ -17,9 +17,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from src import bigquery_io
-from src.sql_processing import classify_column, type_family
-from src.sqlite_db import transaction
+from src.storage import bigquery_io
+from src.storage.sqlite_db import transaction
+from src.translation.sql_processing import classify_column, type_family
 from tests.audits._common import configure_logging as _configure_logging
 from tests.audits._common import load_json as _load_json
 

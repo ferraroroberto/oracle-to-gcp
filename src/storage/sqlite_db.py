@@ -15,7 +15,7 @@ from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from src.fs_write import require_runtime_path
+from src.storage.fs_write import require_runtime_path
 
 _IDENTIFIER_RE = re.compile(r"[^\W\d][\w$]*")
 

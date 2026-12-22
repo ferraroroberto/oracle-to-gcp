@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 
-from src import preflight
 from src.mock_environment import bootstrap_mock_environment
 from src.pipeline_config import (
     config_to_dict,
@@ -13,8 +12,14 @@ from src.pipeline_config import (
 )
 from src.pipelines.oracle_to_bigquery import run
 from src.secrets import redact
-from src.sqlite_db import connect_sqlite
-from src.table_registry import export_csv, import_csv, list_mappings, template_csv
+from src.storage.sqlite_db import connect_sqlite
+from src.tables import preflight
+from src.tables.table_registry import (
+    export_csv,
+    import_csv,
+    list_mappings,
+    template_csv,
+)
 
 
 def test_config_roundtrip_includes_connection_sections_without_secret_values(tmp_path) -> None:

@@ -17,7 +17,7 @@ The brief calls for live Oracle and BigQuery execution, but that is not availabl
 - fingerprint comparison over real query results;
 - generated artifacts a reviewer can inspect.
 
-SQLite is not pretending to be fully compatible with either Oracle or BigQuery. It is a demonstration harness for the orchestration contract. The code isolates dialect adaptation in `src/sql_processing.py` and translation in `src/translator.py` so real adapters can replace the mock pieces later.
+SQLite is not pretending to be fully compatible with either Oracle or BigQuery. It is a demonstration harness for the orchestration contract. The code isolates dialect adaptation in `src/translation/sql_processing.py` and translation in `src/translation/translator.py` so real adapters can replace the mock pieces later.
 
 ## Why the LLM Is Stateless
 

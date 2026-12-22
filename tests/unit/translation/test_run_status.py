@@ -7,7 +7,7 @@ from dataclasses import asdict
 
 import pytest
 
-from src.sql_models import (
+from src.translation.sql_models import (
     IllegalStatusTransition,
     RunReport,
     RunStatus,

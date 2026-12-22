@@ -7,8 +7,8 @@ from contextlib import closing
 from pathlib import Path
 
 from src.config import EXAMPLES_DIR, INPUT_DIR, OUTPUT_DIR
-from src.fs_write import ensure_dir, write_text_file
-from src.sqlite_db import connect_sqlite
+from src.storage.fs_write import ensure_dir, write_text_file
+from src.storage.sqlite_db import connect_sqlite
 
 DEMO_SCRIPT_PATH = EXAMPLES_DIR / "demo_oracle_script.sql"
 DEMO_MAPPING_PATH = EXAMPLES_DIR / "mapping_registry.json"

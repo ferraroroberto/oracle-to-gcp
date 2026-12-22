@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import re
 
-from src.llm_client import LocalHubClient
 from src.pipeline_config import LLMConfig
-from src.sql_processing import extract_targets
+from src.translation.llm_client import LocalHubClient
+from src.translation.sql_processing import extract_targets
 
 
 class TranslationEngine:

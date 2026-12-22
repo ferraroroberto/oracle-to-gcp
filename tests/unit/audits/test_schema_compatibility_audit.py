@@ -134,9 +134,9 @@ def test_schema_audit_records_table_metadata_errors(tmp_path: Path) -> None:
 
 def test_preflight_and_audit_reach_the_same_verdict_for_every_column_case() -> None:
     """Both consumers share one classifier, so no case can get a different status or note."""
-    from src.preflight import _column_mapping
-    from src.sql_processing import type_family
-    from src.table_registry import TableMapping
+    from src.tables.preflight import _column_mapping
+    from src.tables.table_registry import TableMapping
+    from src.translation.sql_processing import type_family
     from tests.audits.schema_compatibility_audit import (
         ColumnMetadata,
         TablePair,

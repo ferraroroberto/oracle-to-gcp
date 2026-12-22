@@ -6,12 +6,12 @@ import math
 import sqlite3
 from typing import Any
 
-from src.sql_processing import (
+from src.storage.sqlite_db import quote_identifier
+from src.translation.sql_processing import (
     bigquery_sqlite_runtime_sql,
     extract_targets,
     oracle_sqlite_runtime_sql,
 )
-from src.sqlite_db import quote_identifier
 
 
 def assert_rowcount_parity(

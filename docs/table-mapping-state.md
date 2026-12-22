@@ -1,6 +1,6 @@
 # Table-mapping state
 
-A table mapping's readiness is a declared state machine. `src/table_registry.py` owns it: the `MappingState` type, the `MappingReason` enum, and the one pure function `derive_mapping_state(mapping)` that maps a stored row to a state. No other code compares a mapping's `status` string to `"ready"` or `"blocked"`; preflight, the pipeline and the registry view read the derived state. `TableMapping.ready` is `derive_mapping_state(self).is_ready`.
+A table mapping's readiness is a declared state machine. `src/tables/table_registry.py` owns it: the `MappingState` type, the `MappingReason` enum, and the one pure function `derive_mapping_state(mapping)` that maps a stored row to a state. No other code compares a mapping's `status` string to `"ready"` or `"blocked"`; preflight, the pipeline and the registry view read the derived state. `TableMapping.ready` is `derive_mapping_state(self).is_ready`.
 
 ## Why it is declared
 
@@ -31,7 +31,7 @@ An unknown probe has no column to live in, so preflight passes it to the derive 
 
 ## Readers
 
-- `src/preflight.py` derives the state after each probe; a table that is not `ready` is blocked and its message names the state and reasons, for example `sales_orders: blocked (held)`.
+- `src/tables/preflight.py` derives the state after each probe; a table that is not `ready` is blocked and its message names the state and reasons, for example `sales_orders: blocked (held)`.
 - `src/pipelines/oracle_to_bigquery.py` builds the registry mapping from rows whose derived state is ready.
 - The **Table Correspondence** tab in `app/views/translator_demo.py` shows the derived `state` beside the stored columns, and offers `STORED_STATUSES` for the manual edit form.
 

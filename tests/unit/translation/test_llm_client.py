@@ -1,4 +1,4 @@
-"""Unit tests for src/llm_client.py — request-format dispatch."""
+"""Unit tests for src/translation/llm_client.py — request-format dispatch."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from src import llm_client as llm_client_module
-from src.llm_client import CLIENT_ID_PREFIX, LocalHubClient
 from src.safe_outbound import Response
+from src.translation import llm_client as llm_client_module
+from src.translation.llm_client import CLIENT_ID_PREFIX, LocalHubClient
 
 
 def _patch_fetch(monkeypatch: pytest.MonkeyPatch, body: dict[str, Any], status: int = 200) -> dict[str, Any]:

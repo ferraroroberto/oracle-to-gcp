@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from src.lineage import build_edges, compute_stages, render_lineage_markdown
-from src.sql_models import SqlUnit
+from src.translation.lineage import build_edges, compute_stages, render_lineage_markdown
+from src.translation.sql_models import SqlUnit
 
 
 def _unit(id_: int, sources: list[str], targets: list[str]) -> SqlUnit:

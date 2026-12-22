@@ -1,6 +1,6 @@
 # Translation-run state
 
-The status of a translation run is a declared state machine. `src/sql_models.py` owns it: the `UnitStatus` and `RunStatus` types, `SqlUnit.transition` for a unit's one legal move, and the pure function `derive_run_status(units)` that maps unit statuses to the run's status. No other code spells `"validated"`, `"flagged"` or `"failed"` to compare or set a status; the pipeline, the file executor, the trace and the Streamlit views use the members.
+The status of a translation run is a declared state machine. `src/translation/sql_models.py` owns it: the `UnitStatus` and `RunStatus` types, `SqlUnit.transition` for a unit's one legal move, and the pure function `derive_run_status(units)` that maps unit statuses to the run's status. No other code spells `"validated"`, `"flagged"` or `"failed"` to compare or set a status; the pipeline, the file executor, the trace and the Streamlit views use the members.
 
 ## Why it is declared
 
@@ -29,4 +29,4 @@ The members are `StrEnum` values, so run reports, traces and CLI output keep the
 - `src/execution.py` carries the run status on `ScriptExecution` and records `RunStatus.FAILED` for a script that raised.
 - `src/trace.py` writes the status it is given into the trace artifact.
 
-A new reader calls `derive_run_status` or compares to a member; it does not re-derive the outcome from unit strings. The machine is declared in `.fleet.toml` as `translation-run`, and `tests/test_run_status.py` holds the table test (one row per observation) and the test that proves a resolved unit refuses every further move.
+A new reader calls `derive_run_status` or compares to a member; it does not re-derive the outcome from unit strings. The machine is declared in `.fleet.toml` as `translation-run`, and `tests/unit/translation/test_run_status.py` holds the table test (one row per observation) and the test that proves a resolved unit refuses every further move.

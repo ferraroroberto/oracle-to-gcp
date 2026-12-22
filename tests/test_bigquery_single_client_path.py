@@ -1,4 +1,4 @@
-"""The audit tools reach BigQuery only through ``src/bigquery_io.py``."""
+"""The audit tools reach BigQuery only through ``src/storage/bigquery_io.py``."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from src import bigquery_io
+from src.storage import bigquery_io
 from tests.audits.query_cost_audit import BigQueryDryRunEstimator
 from tests.audits.query_optimization_loop import BigQueryQueryExecutor
 from tests.audits.schema_compatibility_audit import (
@@ -18,7 +18,7 @@ from tests.audits.schema_compatibility_audit import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BIGQUERY_IO = REPO_ROOT / "src" / "bigquery_io.py"
+BIGQUERY_IO = REPO_ROOT / "src" / "storage" / "bigquery_io.py"
 SCANNED_DIRS = ("src", "app", "tests/audits")
 DIRECT_CLIENT_USE = re.compile(r"google\.cloud\s+import\s+bigquery|bigquery\.Client\(")
 
@@ -33,7 +33,7 @@ def test_only_bigquery_io_touches_the_bigquery_client_library() -> None:
         if DIRECT_CLIENT_USE.search(line)
     ]
 
-    assert offenders == [], f"route BigQuery access through src/bigquery_io.py: {offenders}"
+    assert offenders == [], f"route BigQuery access through src/storage/bigquery_io.py: {offenders}"
 
 
 def test_cost_estimator_delegates_to_dry_run_helper(monkeypatch: pytest.MonkeyPatch) -> None:

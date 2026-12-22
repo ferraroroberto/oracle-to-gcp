@@ -31,7 +31,7 @@ classify_e2e = { src = "scripts/classify_e2e.py", sha = "f911e1c5adc679fee1522e7
 
 # [ci.nightly] -- this repo's settings for the Mac Mini nightly, the fleet's one CI
 # (project-scaffolding docs/mac-runner.md, "The [ci.nightly] table"). The unit leg
-# excludes `windows_only` tests (the PowerShell gate tests in tests/test_gate_result.py);
+# excludes `windows_only` tests (the PowerShell gate tests in tests/unit/gate/test_gate_result.py);
 # the e2e leg runs the Streamlit boot smoke on WebKit and boots its own app. No `views`:
 # the simulator smoke needs a [design.review.synthetic] command this repo does not declare.
 fleet_glossary = { src = "docs/fleet-glossary.md", sha = "c1db5cbeafae0131e5fd1b8cc5288eaaf8f7af4a", dest = "docs/fleet-glossary.md" }
@@ -141,7 +141,7 @@ baseline = ".ratchets/comment.json"
 #   no-window         -- the app and its tests run on Windows and spawn subprocesses.
 #   logging-not-print -- the project convention is `logging`, not print(), in app/ and src/.
 #   no-drive-path     -- the project convention is no hardcoded paths.
-#   hub-client-id     -- src/llm_client.py calls the local LLM hub; each request names its feature.
+#   hub-client-id     -- src/translation/llm_client.py calls the local LLM hub; each request names its feature.
 # secret-compare and git-wrapper are off: the repo has no constant-time-compare or
 # git-wrapper helper for them to route calls through. A check that cannot run (exit 3) is
 # NOT CONFIRMED and fails, never a pass. Mechanism + limits: project-scaffolding
@@ -156,21 +156,21 @@ rules    = ["no-window", "logging-not-print", "no-drive-path", "subprocess-timeo
 # Declared state machines: the state rules never report a module listed here.
 [[state_machines]]
 name   = "table-mapping"
-module = "src/table_registry.py"
+module = "src/tables/table_registry.py"
 type   = "MappingState"
 derive = "derive_mapping_state"
 
 [[state_machines]]
 name   = "translation-run"
-module = "src/sql_models.py"
+module = "src/translation/sql_models.py"
 type   = "RunStatus"
 derive = "derive_run_status"
 
 # A raw connect skips the row factory and, in a `with` block, never closes the file.
 [[conventions_ratchet.must_use]]
 call   = "sqlite3.connect"
-helper = ["src/sqlite_db.py"]
-why    = "src/sqlite_db.py is the one SQLite opener (row factory, transaction that closes)"
+helper = ["src/storage/sqlite_db.py"]
+why    = "src/storage/sqlite_db.py is the one SQLite opener (row factory, transaction that closes)"
 
 # [request_budget_ratchet] -- the scaffold's request-budget ratchet. The gate
 # (scripts/verify-before-ship.ps1) runs fleet_ratchets.request_budget_ratchet, which fails when

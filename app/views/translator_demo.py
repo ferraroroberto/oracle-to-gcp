@@ -13,7 +13,6 @@ import streamlit as st
 from app.log_panel import stream_to_streamlit
 from src import clear_log_buffer, get_logger
 from src.config import SHARED_MODE
-from src.connections import test_all_connections
 from src.execution import (
     ensure_execution_input_dir,
     find_previous_results,
@@ -32,8 +31,8 @@ from src.pipeline_config import (
 )
 from src.pipelines import oracle_to_bigquery
 from src.secrets import redact
-from src.sql_models import RunReport
-from src.table_registry import (
+from src.tables.connections import test_all_connections
+from src.tables.table_registry import (
     STORED_STATUSES,
     TableMapping,
     derive_mapping_state,
@@ -44,6 +43,7 @@ from src.table_registry import (
     template_csv,
     upsert_mapping,
 )
+from src.translation.sql_models import RunReport
 
 log = get_logger("ui.execution")
 
