@@ -19,22 +19,22 @@ Canonical instructions for AI coding agents in this repository. Claude Code read
 
 One pre-ship gate runs byte-compile, `ruff`, the vendored ratchets below and `pytest` (unit + headless e2e boot smoke test). Each ratchet is configured in its `.fleet.toml` table; the rule, its exit codes and how to fix a hit are in `docs/<name>-ratchet.md`.
 
-- `[static_ratchet]`: `docs/static-ratchet.md`. Needs `npx` and `ruff`.
-- `[comment_ratchet]`: `docs/comment-ratchet.md`.
-- `[docs_ratchet]`: `docs/docs-ratchet.md`.
-- `[structure_ratchet]`: `docs/structure-ratchet.md`. Where code goes: `docs/layout.md`.
-- `[instruction_ratchet]`: `docs/instruction-ratchet.md`.
-- `[doc_refs_ratchet]`: `docs/doc-refs-ratchet.md`.
-- `[dead_code_ratchet]`: `docs/dead-code-ratchet.md`.
-- `[conventions_ratchet]`: `docs/conventions-ratchet.md`.
-- `[runtime_write_ratchet]`: `docs/runtime-write-ratchet.md`.
-- `[request_budget_ratchet]`: `docs/request-budget-ratchet.md`.
-- `[windows_only_ratchet]`: `docs/windows-only-ratchet.md`.
-- `[probe_fake_ratchet]`: `docs/probe-fake-ratchet.md`.
-- `[personal_data_ratchet]`: `docs/personal-data-ratchet.md`.
-- `[start_here_ratchet]`: `docs/start-here-ratchet.md`.
-- `[glossary_ratchet]`: `docs/glossary-ratchet.md`.
-- `[security_ratchet]`: `docs/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
+- `[static_ratchet]`: `docs/ratchets/code/static-ratchet.md`. Needs `npx` and `ruff`.
+- `[comment_ratchet]`: `docs/ratchets/code/comment-ratchet.md`.
+- `[docs_ratchet]`: `docs/ratchets/writing/docs-ratchet.md`.
+- `[structure_ratchet]`: `docs/ratchets/code/structure-ratchet.md`. Where code goes: `docs/layout.md`.
+- `[instruction_ratchet]`: `docs/ratchets/writing/instruction-ratchet.md`.
+- `[doc_refs_ratchet]`: `docs/ratchets/writing/doc-refs-ratchet.md`.
+- `[dead_code_ratchet]`: `docs/ratchets/code/dead-code-ratchet.md`.
+- `[conventions_ratchet]`: `docs/ratchets/code/conventions-ratchet.md`.
+- `[runtime_write_ratchet]`: `docs/ratchets/safety/runtime-write-ratchet.md`.
+- `[request_budget_ratchet]`: `docs/ratchets/web/request-budget-ratchet.md`.
+- `[windows_only_ratchet]`: `docs/ratchets/testing/windows-only-ratchet.md`.
+- `[probe_fake_ratchet]`: `docs/ratchets/testing/probe-fake-ratchet.md`.
+- `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`.
+- `[start_here_ratchet]`: `docs/ratchets/writing/start-here-ratchet.md`.
+- `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
+- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
 ```powershell
 & .\scripts\verify-before-ship.ps1
 ```

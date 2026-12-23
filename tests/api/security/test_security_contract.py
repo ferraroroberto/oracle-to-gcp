@@ -3,7 +3,7 @@
 The app's one outbound call is the local LLM hub client, which fetches a settings-supplied URL through
 `safe_outbound.fetch`, so the redirect control is exercised against that same function. The app serves
 no webhook route and no WebSocket, so the replay and ticket controls carry reasoned exemptions below.
-Contract: docs/security-ratchet.md ("Safe remote control"); the checks: fleet_ratchets.security_contract.
+Contract: docs/ratchets/safety/security-ratchet.md ("Safe remote control"); the checks: fleet_ratchets.security_contract.
 """
 
 from __future__ import annotations
