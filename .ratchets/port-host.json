@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "launch_app.bat", "counts": {"port-literal": 1}},
+    {"key": "launch_server.bat", "counts": {"port-literal": 1}},
+    {"key": "launch_server.sh", "counts": {"port-literal": 1}}
+  ]
+}

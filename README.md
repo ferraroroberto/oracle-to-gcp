@@ -336,7 +336,7 @@ Run the full scaffold gate:
 
 The gate includes a docs ratchet: `README.md` stays under 40 KiB and `README.md` / `docs/**/*.md` carry no more history markers (issue references, dated or changelog headings) than `.docs-ratchet-baseline.json` records. Docs state what is true now and why; history belongs to git, PRs and issues.
 
-Beside the docs ratchet the gate runs more vendored, baselined ratchets (structure, instruction, doc-refs, dead-code, static, comment, conventions, request budget, runtime write, windows only, probe fake, personal data, start here). Each fails only on a finding beyond its committed baseline, and an exit 3 (check could not run) fails as NOT CONFIRMED, never a pass. `CLAUDE.md` is the one list of what each one checks.
+Beside the docs ratchet the gate runs more vendored, baselined ratchets (structure, instruction, doc-refs, dead-code, static, comment, conventions, request budget, runtime write, windows only, probe fake, personal data, start here, port host, clean tree). Each fails only on a finding beyond its committed baseline, and an exit 3 (check could not run) fails as NOT CONFIRMED, never a pass. `CLAUDE.md` is the one list of what each one checks.
 
 The gate runs the unit tests on every change and routes the browser suite through `scripts/classify_e2e.py` and the `.fleet.toml` `[e2e]` table: it prints the tier and the classifier's reason, a docs-only or non-UI diff skips the browser suite, and no verdict, an unplaced path or `CI=true` runs the full suite.
 

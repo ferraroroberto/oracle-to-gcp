@@ -73,6 +73,13 @@
                            template and hold no template text, and the README links the first;
                            baseline .ratchets/start-here.json. Exit 3 (not confirmed) fails like
                            any non-zero exit.
+     10g. port host ratchet — no script or code file with more port, private-host or
+                           local-hub literals than .ratchets/port-host.json, outside the
+                           resolvers .fleet.toml lists. Exit 3 (not confirmed) fails like
+                           any non-zero exit.
+     10h. clean tree ratchet — the .fleet.toml `smoke` (one in-process page render) leaves
+                           `git status` unchanged beyond .ratchets/clean-tree.json. Exit 3
+                           (not confirmed) fails like any non-zero exit.
      11. pytest       — unit tests on every change, then the headless e2e suite
                            (auto-boots Streamlit per its fixture) routed by
                            scripts/classify_e2e.py from the .fleet.toml [e2e] table:
@@ -167,6 +174,8 @@ Invoke-Stage "glossary ratchet" { & $py -m fleet_ratchets.glossary_ratchet }
 Invoke-Stage "personal data ratchet" { & $py -m fleet_ratchets.personal_data_ratchet }
 Invoke-Stage "start here ratchet" { & $py -m fleet_ratchets.start_here_ratchet }
 Invoke-Stage "security ratchet" { & $py -m fleet_ratchets.security_ratchet }
+Invoke-Stage "port host ratchet" { & $py -m fleet_ratchets.port_host_ratchet }
+Invoke-Stage "clean tree ratchet" { & $py -m fleet_ratchets.clean_tree_ratchet }
 # Runtime write probe, first half: what already sits untracked or ignored under
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"

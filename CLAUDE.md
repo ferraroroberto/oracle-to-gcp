@@ -34,6 +34,8 @@ One pre-ship gate runs byte-compile, `ruff`, the vendored ratchets below and `py
 - `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`.
 - `[start_here_ratchet]`: `docs/ratchets/writing/start-here-ratchet.md`.
 - `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
+- `[port_host_ratchet]`: `docs/ratchets/machine/port-host-ratchet.md`.
+- `[clean_tree_ratchet]`: `docs/ratchets/machine/clean-tree-ratchet.md`.
 - `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep, pip-audit and gitleaks are isolated tools on `PATH`.
 ```powershell
 & .\scripts\verify-before-ship.ps1
