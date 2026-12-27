@@ -8,7 +8,7 @@
 
     Stages:
       1. byte-compile    — every .py under app/ src/ tests/ parses
-      2. ruff            — lint the whole repo (ruff defaults + pyupgrade)
+      2. ruff            — lint the whole repo (rules in pyproject.toml)
       3. docs ratchet    — README.md within 40 KiB and no new history marker (issue
                            reference, dated or changelog heading) in README.md or
                            docs/**/*.md beyond .docs-ratchet-baseline.json. Whole
