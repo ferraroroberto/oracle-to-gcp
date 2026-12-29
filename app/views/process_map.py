@@ -6,15 +6,15 @@ from pathlib import Path
 import streamlit as st
 
 _DOCS_DIR = Path(__file__).resolve().parents[2] / "docs"
-_PROCESS_MAP_HTML = _DOCS_DIR / "oracle-to-gcp-process-map.html"
-_PROCESS_MAP_SNAPSHOT = _DOCS_DIR / "oracle-to-gcp-process-map.png"
+_PROCESS_MAP_HTML = _DOCS_DIR / "process-map.html"
+_PROCESS_MAP_SNAPSHOT = _DOCS_DIR / "process-map.png"
 
 
 def render() -> None:
-    """Render the static Oracle-to-GCP process map inside Streamlit."""
+    """Render the static Oracle to GCP process map inside Streamlit."""
     st.title("Process Map")
     st.caption(
-        "Executive one-page map of the Oracle-to-GCP migration workflow, technology stack, value, and tradeoffs."
+        "Executive one-page map of the Oracle to GCP migration workflow, technology stack, value, and tradeoffs."
     )
 
     html = _PROCESS_MAP_HTML.read_text(encoding="utf-8")
