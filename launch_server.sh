@@ -30,8 +30,6 @@ fi
 echo "[1/2] Starting Streamlit on port $PORT ..."
 .venv/bin/python -m streamlit run app/app.py \
     --server.port "$PORT" \
-    --server.enableXsrfProtection false \
-    --server.enableCORS false \
     --server.headless true &
 STREAMLIT_PID=$!
 
