@@ -30,7 +30,7 @@ Open the **Execution** page. The page has five tabs:
 - **Table Correspondence** — maintains the durable Oracle↔BigQuery registry, including CSV template download, CSV import, CSV export, and one-row manual edits.
 - **Advanced JSON** — edits and saves the raw `config/pipeline.json` for advanced changes.
 
-The sidebar also includes **Process Map**, an executive one-page visual of the migration workflow, technology stack, tradeoffs, and value proposition. The standalone HTML map and its snapshot live next to the docs at `docs/oracle-to-gcp-process-map.html` and `docs/oracle-to-gcp-process-map.png`.
+The sidebar also includes **Process Map**, an executive one-page visual of the migration workflow, technology stack, tradeoffs, and value proposition. The standalone HTML map and its snapshot live next to the docs at `docs/process-map.html` and `docs/process-map.png`.
 
 ### Share the demo
 
@@ -344,6 +344,6 @@ The last stdout line of a gate run is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`
 
 ## Rationale
 
-The design reasoning and tradeoffs are documented in `docs/architecture-rationale.md`. For an executive visual summary, open `docs/oracle-to-gcp-process-map.html` or the **Process Map** page in Streamlit. The short version: this project treats the LLM as one replaceable stateless function inside a deterministic migration pipeline. The hard parts are parsing, mapping, ordered execution, validation, and auditability.
+The design reasoning and tradeoffs are documented in `docs/architecture-rationale.md`. For an executive visual summary, open `docs/process-map.html` or the **Process Map** page in Streamlit. The short version: this project treats the LLM as one replaceable stateless function inside a deterministic migration pipeline. The hard parts are parsing, mapping, ordered execution, validation, and auditability.
 
 `docs/build-vs-buy-migration-tooling.md` compares this pipeline against dbt, SQLMesh, sqlglot, Google Dataform, BigQuery-native cost tooling, and OpenLineage/Marquez — none of them do cross-dialect migration validation, which is this project's actual differentiator.
