@@ -1,0 +1,4 @@
+# The app has no sign-in and its pages read and write files on this computer,
+# so it listens on loopback only. The shared link goes through the local tunnel.
+[server]
+address = "127.0.0.1"

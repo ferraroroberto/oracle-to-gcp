@@ -17,7 +17,7 @@ There is no tray, service or background worker.
 
 | Port | Serves | Notes |
 |---|---|---|
-| 8501 | the Streamlit app | Streamlit's default; `launch_server.bat` also uses it |
+| 8501 | the Streamlit app | Streamlit's default, loopback only (`.streamlit/config.toml`); `launch_server.bat` also uses it |
 | 8000 | the local LLM hub | external, optional; `llm.base_url` in `config/pipeline.json`, overridden by `LLM_BASE_URL` |
 
 ## Where state lives

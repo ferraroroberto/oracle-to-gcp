@@ -8,6 +8,7 @@ built-in demo: no config editing, no host paths, no registry writes.
 from __future__ import annotations
 
 import importlib
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -73,3 +74,8 @@ def test_shared_mode_flag_reads_environment(monkeypatch: pytest.MonkeyPatch) -> 
 def test_share_launchers_enable_shared_mode(launcher: str) -> None:
     text = (ROOT / launcher).read_text(encoding="utf-8")
     assert "ORACLE_TO_GCP_SHARED_MODE=1" in text
+
+
+def test_the_app_listens_on_loopback_only() -> None:
+    config = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    assert config["server"]["address"] == "127.0.0.1"

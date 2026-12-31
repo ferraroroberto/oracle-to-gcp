@@ -74,7 +74,7 @@ def render() -> None:
         # The editors save what they show, so they show the file, not the LLM_* env overrides.
         disk_config = load_pipeline_config(Path(config_path), apply_env=False)
     except Exception as exc:
-        st.error(f"Could not load pipeline config: {exc}")
+        _report_failure("Could not load pipeline config", exc)
         return
 
     demo_tab, execution_tab, config_tab, table_tab, raw_tab = st.tabs(
@@ -90,6 +90,12 @@ def render() -> None:
         _render_table_correspondence_tab(pipeline_config.execution.table_registry_path)
     with raw_tab:
         _render_configuration_tab(Path(config_path), disk_config)
+
+
+def _report_failure(action: str, exc: Exception) -> None:
+    """Log the full error; show the page only its type, since the text can hold host paths."""
+    log.error(action, exc_info=exc)
+    st.error(f"{action} ({type(exc).__name__}). The app console has the details.")
 
 
 def _render_demo_tab(pipeline_config, editable: bool = True) -> None:
@@ -110,6 +116,7 @@ def _render_demo_tab(pipeline_config, editable: bool = True) -> None:
         st.json(load_mapping_registry())
     _render_active_config(active_config)
 
+    # security-exempt: open to every visitor by design: shared mode runs only the built-in script, one run at a time
     if st.button("Run demo translation", type="primary", key="demo_run_translation"):
         if not _demo_run_lock().acquire(blocking=False):
             st.warning("Another demo run is in progress. Wait for it to finish, then run again.")
@@ -151,6 +158,7 @@ def _render_execution_tab(pipeline_config) -> None:
     default_dir = str(ensure_execution_input_dir(active_config))
     if mode == "Single file":
         sql_path = st.text_input("SQL file path", value="", key="execution_sql_file")
+        # security-exempt: local app only: .streamlit/config.toml binds loopback and shared mode returns before this tab
         if st.button("Run selected SQL", type="primary", key="execution_run_single"):
             _run_single_file(sql_path, active_config)
     else:
@@ -158,11 +166,12 @@ def _render_execution_tab(pipeline_config) -> None:
         try:
             scripts = list_sql_scripts(input_dir)
         except Exception as exc:
-            st.error(f"Could not scan directory: {exc}")
+            _report_failure("Could not scan directory", exc)
             scripts = []
         st.caption(f"{len(scripts)} SQL file(s) found")
         if scripts:
             st.dataframe([{"script": str(path)} for path in scripts], width="stretch")
+        # security-exempt: local app only: .streamlit/config.toml binds loopback and shared mode returns before this tab
         if st.button("Run batch", type="primary", key="execution_run_batch"):
             _run_batch(input_dir, active_config)
 
@@ -232,12 +241,13 @@ def _render_connection_configuration_tab(config_path: Path, disk_config, effecti
             "Password env var", value=oracle.get("password_env_var", ""), key="cfg_oracle_password_env"
         )
 
+        # security-exempt: local app only: .streamlit/config.toml binds loopback and shared mode returns before this tab
         submitted = st.form_submit_button("Save connection configuration", type="primary")
     if submitted:
         try:
             saved = write_pipeline_config(config_path, raw)
         except Exception as exc:
-            st.error(f"Could not save config: {exc}")
+            _report_failure("Could not save config", exc)
             return
         st.success(f"Saved config to {saved.path}")
         st.json(redact(config_to_dict(saved)))
@@ -278,7 +288,7 @@ def _render_table_correspondence_tab(registry_path: str) -> None:
         try:
             count = import_csv(uploaded.getvalue().decode("utf-8"), registry_path)
         except Exception as exc:
-            st.error(f"Could not import CSV: {exc}")
+            _report_failure("Could not import CSV", exc)
         else:
             st.success(f"Imported {count} row(s). Refresh the app to see the updated registry.")
 
@@ -308,6 +318,7 @@ def _render_table_correspondence_tab(registry_path: str) -> None:
             oracle_reachable = col1.checkbox("Oracle reachable", key="map_oracle_reachable")
             bq_reachable = col2.checkbox("BigQuery reachable", key="map_bq_reachable")
             notes = st.text_area("Notes", key="map_notes")
+            # security-exempt: local app only: .streamlit/config.toml binds loopback and shared mode returns before this tab
             if st.form_submit_button("Save row"):
                 upsert_mapping(
                     TableMapping(
@@ -334,12 +345,17 @@ def _render_configuration_tab(config_path: Path, pipeline_config) -> None:
         height=520,
         key="config_json_editor",
     )
+    # security-exempt: local app only: .streamlit/config.toml binds loopback and shared mode returns before this tab
     if st.button("Save configuration", type="primary", key="save_pipeline_config"):
         try:
             raw = json.loads(raw_json)
             saved = write_pipeline_config(config_path, raw)
+        except json.JSONDecodeError as exc:
+            # security-exempt: two integers from the parser, no exception text
+            st.error(f"Invalid JSON at line {exc.lineno}, column {exc.colno}.")
+            return
         except Exception as exc:
-            st.error(f"Could not save config: {exc}")
+            _report_failure("Could not save config", exc)
             return
         st.success(f"Saved config to {saved.path}")
         st.json(config_to_dict(saved))
@@ -515,7 +531,8 @@ def _render_lineage_map(artifacts: dict[str, str]) -> None:
     try:
         content = Path(lineage_path).read_text(encoding="utf-8")
     except OSError as exc:
-        st.warning(f"Could not load lineage map: {exc}")
+        log.warning("Could not load lineage map", exc_info=exc)
+        st.warning(f"Could not load lineage map ({type(exc).__name__}).")
         return
     with st.expander("Dependency-staged lineage", expanded=True):
         st.markdown(content)
