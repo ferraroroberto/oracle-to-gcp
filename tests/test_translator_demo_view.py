@@ -74,3 +74,13 @@ def test_second_demo_run_is_refused_while_one_is_in_flight(tmp_path: Path, monke
     assert not app.warning
     assert lock.acquire(blocking=False), "the lock must be released after a run"
     lock.release()
+
+
+def test_a_config_load_error_shows_its_type_and_not_its_text(tmp_path: Path) -> None:
+    path = tmp_path / "pipeline.json"
+    path.write_text('{"run": {"private_detail": 1}}', encoding="utf-8")
+
+    app = _open_page(path)
+
+    shown = [e.value for e in app.error]
+    assert shown == ["Could not load pipeline config (TypeError). The app console has the details."]

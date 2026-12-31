@@ -172,6 +172,7 @@ def load_pipeline_config(path: Path | str | None = None, *, apply_env: bool = Tr
     """
     config_path = resolve_under_root(path if path is not None else DEFAULT_PIPELINE_CONFIG_PATH)
     if config_path.exists():
+        # security-exempt: the local user names their own config file; the page field is loopback-only and hidden in shared mode
         config = _config_from_raw(json.loads(config_path.read_text(encoding="utf-8")), config_path)
     else:
         config = PipelineConfig(path=str(config_path))
