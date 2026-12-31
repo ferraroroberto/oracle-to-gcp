@@ -1,5 +1,7 @@
 # Architecture Rationale
 
+Fleet-wide decisions this repo follows are in the [architecture decision register](https://github.com/ferraroroberto/project-scaffolding/blob/main/docs/architecture-decisions.md); this document records only the decisions local to this repo.
+
 ## The Product Is the Orchestrator
 
 The core choice is to make Oracle to GCP a deterministic converter pipeline, not a runtime agent. The LLM is useful for one bounded function: translating a single Oracle SQL statement into BigQuery Standard SQL. It is not allowed to decide the pipeline order, invent mappings, skip validation, or retry indefinitely.
