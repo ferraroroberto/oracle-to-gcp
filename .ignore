@@ -21,4 +21,5 @@
 /scripts/box_lock_gate.ps1
 /scripts/classify_e2e.py
 /tests/e2e/_paced_browser.py
+/tests/unit/security/README.md
 # END vendored-copies
