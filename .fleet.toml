@@ -428,3 +428,9 @@ enabled   = true
 baseline  = ".ratchets/clean-tree.json"
 smoke     = ["{python}", "-c", """import sys; sys.path.insert(0, 'app'); from streamlit.testing.v1 import AppTest; at = AppTest.from_file('app/app.py', default_timeout=30).run(); sys.exit(1 if at.exception else 0)"""]
 timeout_s = 90
+
+# The gate holds the colours and fonts this app writes beside its Streamlit theme,
+# in the folders named here, to .ratchets/design-lint.json.
+[design_lint_ratchet]
+enabled   = true
+streamlit = ["app"]

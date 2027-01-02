@@ -166,6 +166,7 @@ Invoke-Stage "dead-code ratchet"                  { & $py -m fleet_ratchets.dead
 Invoke-Stage "static ratchet"                     { & $py -m fleet_ratchets.static_ratchet }
 Invoke-Stage "comment ratchet"                    { & $py -m fleet_ratchets.comment_ratchet }
 Invoke-Stage "conventions ratchet"                { & $py -m fleet_ratchets.conventions_ratchet }
+Invoke-Stage "design lint ratchet" { & $py -m fleet_ratchets.design_lint_ratchet }
 Invoke-Stage "request budget ratchet"             { & $py -m fleet_ratchets.request_budget_ratchet }
 Invoke-Stage "runtime write ratchet" { & $py -m fleet_ratchets.runtime_write_ratchet }
 Invoke-Stage "windows-only ratchet"               { & $py -m fleet_ratchets.windows_only_ratchet }
